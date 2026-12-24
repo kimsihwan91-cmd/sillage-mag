@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFAF8">
+<meta name="description" content="SILLAGE(실라주) — 3만·5만·7만 원 예산으로 뷰티·스몰럭셔리·향수 꽉 채우기. 4강 토너먼트 → 취향 필터 → 예산 꽉 찬 결과 카드">
+<title>SILLAGE · 예산 꽉채우기</title>
+<style>
+:root{
+  --bg:#FCFAF8; --bg-2:#F3ECE6; --card:#FFFFFF;
+  --ink:#231C1E; --ink-2:#4C4042; --muted:#8B7D79;
+  --line:#ECE6E1; --line-2:#E0D7D1;
+  --rose:#C97A7E; --rose-deep:#A65561; --rose-soft:#F8ECEA; --rose-soft-2:#F2DCDA;
+  --gold:#B8926A; --gold-soft:#F3E9DC;
+  --warn:#B4533D; --ok:#5F8A69;
+  --shadow:0 18px 40px -24px rgba(35,28,30,.35), 0 2px 8px -4px rgba(35,28,30,.08);
+  --font-sans:'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',system-ui,-apple-system,sans-serif;
+  --font-serif:'AppleMyungjo','Noto Serif CJK KR','Nanum Myeongjo',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151112; --bg-2:#0F0C0D; --card:#211B1D;
+    --ink:#F6F0EA; --ink-2:#D9CEC8; --muted:#A79790;
+    --line:#342B2D; --line-2:#40363A;
+    --rose:#E39AA0; --rose-deep:#EFAAB0; --rose-soft:#2C2225; --rose-soft-2:#3A2A2F;
+    --gold:#D4B088; --gold-soft:#2B241F;
+    --warn:#F0927A; --ok:#8DBF9A;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.7), 0 2px 8px -4px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--bg-2)}
+body{background:var(--bg-2);color:var(--ink);font-family:var(--font-sans);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none !important}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+.app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow-x:clip;
+  background:radial-gradient(120% 40% at 50% 0%, var(--rose-soft) 0%, rgba(0,0,0,0) 64%), var(--bg);
+  padding:0 20px calc(26px + env(safe-area-inset-bottom));}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 12px}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex:none;color:var(--ink-2)}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
+.brand small{font-family:var(--font-sans);font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.step-ind{font-size:10.5px;letter-spacing:.16em;color:var(--muted);white-space:nowrap;font-weight:600}
+.progress{height:2px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;width:10%;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+.screen-body{animation:fadeUp .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--gold);margin:0 0 8px;text-transform:uppercase}
+.display{font-family:var(--font-serif);font-size:33px;line-height:1.24;letter-spacing:-.025em;font-weight:700;margin:0 0 12px}
+.display em{font-style:normal;color:var(--rose-deep);background:linear-gradient(transparent 68%, var(--rose-soft-2) 68%);padding:0 2px;border-radius:3px}
+.lede{font-size:13.5px;color:var(--ink-2);margin:0 0 4px;line-height:1.62;word-break:keep-all}
+.micro{font-size:11px;color:var(--muted);line-height:1.55;margin:10px 0 0;word-break:keep-all}
+.micro.center{text-align:center}
+.hero-art{margin:10px 0 2px}
+.hero-svg{display:block;width:100%;height:auto}
+#screen{overflow-x:clip}
+.art,.rec-art,.mini-art,.sum-art{position:relative;overflow:hidden}
+.art-svg{width:100%;height:100%;display:block;overflow:hidden}
+.art-initial{position:absolute;right:9px;bottom:1px;font-family:Georgia,'Times New Roman',serif;font-size:38px;line-height:1;font-weight:700;opacity:.14;pointer-events:none;user-select:none}
+.rec-art .art-initial{font-size:32px;right:6px}
+.mini-art .art-initial{font-size:23px;right:4px;bottom:-1px}
+.sum-art .art-initial{font-size:28px;right:5px}
+.restart-line{text-align:center;margin:18px 0 2px}
+.text-btn{border:0;background:none;font-family:inherit;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px}
+
+.field-label{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--muted);margin:8px 0 8px}
+.budget-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.budget-chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:13px 6px 11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:.18s;box-shadow:0 8px 20px -18px rgba(35,28,30,.4)}
+.budget-chip b{font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.budget-chip span{font-size:10.5px;color:var(--muted)}
+.budget-chip.is-on{border-color:var(--rose);background:var(--rose-soft);box-shadow:0 0 0 1px var(--rose) inset, 0 12px 24px -18px rgba(201,122,126,.8)}
+.budget-chip.is-on b{color:var(--rose-deep)}
+.budget-chip.is-on span{color:var(--rose-deep)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;border:1px solid transparent;font-size:14px;font-weight:700;padding:0 18px;height:50px;cursor:pointer;transition:transform .15s, opacity .15s;letter-spacing:-.01em;text-decoration:none}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--ink);color:var(--bg);width:100%;box-shadow:0 16px 30px -20px rgba(35,28,30,.8)}
+.btn-primary span{color:var(--gold);font-weight:600}
+.btn-primary.is-done{background:var(--ok)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink);width:100%}
+.btn-lg{height:54px;border-radius:18px;font-size:15px;margin-top:18px}
+
+.step-head{margin-bottom:16px}
+.step-head.center{text-align:center}
+.h2{font-family:var(--font-serif);font-size:25px;line-height:1.3;letter-spacing:-.02em;font-weight:700;margin:0 0 6px;word-break:keep-all}
+.sub{font-size:12.5px;color:var(--muted);margin:0;word-break:keep-all}
+.round-dots{display:flex;align-items:center;gap:6px;margin-top:12px}
+.rd{flex:1;display:flex;flex-direction:column;gap:5px}
+.rd i{display:block;height:3px;border-radius:99px;background:var(--line)}
+.rd span{font-size:10px;color:var(--muted);letter-spacing:.02em}
+.rd.is-on i{background:var(--rose)}
+.rd.is-on span{color:var(--rose-deep);font-weight:700}
+.rd.is-done i{background:var(--gold)}
+
+/* Step 2 · 국룰 좌우 밸런스게임 (LEFT vs RIGHT + 가운데 VS 배지) */
+.vs-row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.pick-card{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .16s, border-color .16s, box-shadow .16s;font-size:inherit}
+.pick-card:active{transform:scale(.985)}
+.pick-card.is-picked{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose), var(--shadow)}
+.pick-card .art{height:112px;display:flex;align-items:center;justify-content:center;flex:none}
+.pick-card .art-initial{font-size:26px;right:6px;bottom:2px}
+.art-svg{width:100%;height:100%;display:block}
+.pick-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:11px 15px 12px}
+.brand-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.brand-name{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--ink-2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src{font-size:10px;color:var(--muted);white-space:nowrap;flex:none}
+.p-name{font-family:var(--font-serif);font-size:17.5px;line-height:1.32;margin:5px 0 2px;font-weight:700;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+.p-note{font-size:11.5px;color:var(--muted);margin:0;word-break:keep-all}
+.p-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;gap:8px}
+.p-price,.rec-price,.sum-price{margin:0;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.p-price b{font-family:var(--font-serif);font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.pick-cta{font-size:11.5px;font-weight:700;color:var(--rose-deep);letter-spacing:.02em;white-space:nowrap}
+/* 좌우 168px 카드 전용 타이포 · 패딩 (1글자 세로 깨짐 0 · 2~3줄 정리) */
+.pick-card .brand-line{gap:3px}
+.pick-card .brand-name{font-size:10px;letter-spacing:.03em}
+.pick-card .src{font-size:9px}
+.pick-card .p-name{font-size:14px;line-height:1.36;margin:4px 0 4px;letter-spacing:-.02em}
+.pick-card .p-note{font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+.pick-card .p-foot{align-items:center;gap:4px;margin-top:auto;padding-top:11px}
+.pick-card .p-price{font-size:11px}
+.pick-card .p-price b{font-size:20px}
+.pick-card .pick-cta{font-size:11px}
+.vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;user-select:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);color:#231C1E;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-style:italic;font-weight:700;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 0 0 2px var(--bg), 0 8px 16px -8px rgba(35,28,30,.45)}
+
+.main-mini{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);margin-bottom:16px}
+.mini-art{width:56px;height:56px;border-radius:15px;overflow:hidden;flex:none}
+.mini-info{min-width:0;flex:1}
+.mini-label{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:0 0 1px}
+.mini-name{font-family:var(--font-serif);font-size:14px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-price{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+.mini-price b{color:var(--ink);font-weight:700}
+
+.opt-list{display:flex;flex-direction:column;gap:9px}
+.opt-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .18s, background .18s, box-shadow .18s;box-shadow:0 6px 16px -16px rgba(35,28,30,.35)}
+.opt-emoji{font-size:18px;width:38px;height:38px;border-radius:50%;background:var(--rose-soft);display:flex;align-items:center;justify-content:center;flex:none;line-height:1;font-family:'Apple Color Emoji','Noto Color Emoji','Segoe UI Emoji',sans-serif}
+.opt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.opt-label{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.opt-sub{font-size:11.5px;color:var(--muted);word-break:keep-all}
+.opt-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);flex:none}
+.opt-btn.is-on{border-color:var(--rose);background:var(--rose-soft);box-shadow:0 10px 22px -18px rgba(201,122,126,.8)}
+.opt-btn.is-on .opt-check{border-color:var(--rose-deep);background:var(--rose-deep);box-shadow:inset 0 0 0 3.5px var(--rose-soft)}
+
+.bonus{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;border:1px dashed var(--rose);background:var(--rose-soft)}
+.bonus-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bonus-txt b{font-size:13px;letter-spacing:-.01em}
+.bonus-txt span{font-size:11px;color:var(--ink-2);word-break:keep-all}
+.switch{flex:none;height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--rose-deep);background:var(--card);color:var(--rose-deep);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bonus.is-on .switch{background:var(--rose-deep);color:var(--bg)}
+
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:16px 0 0}
+.rec-section{margin-top:20px}
+.rec-head{margin-bottom:11px}
+.rec-head .eyebrow{margin-bottom:5px}
+.rec-sub{font-size:12.5px;color:var(--ink-2);margin:0;word-break:keep-all}
+.rec-sub b{color:var(--rose-deep)}
+.rec-list{display:flex;flex-direction:column;gap:11px}
+.rec-card{display:flex;gap:13px;padding:13px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:border-color .18s, box-shadow .18s;align-items:flex-start}
+.rec-card.is-added{border-color:var(--rose);box-shadow:0 0 0 1.5px var(--rose), var(--shadow)}
+.rec-art{width:84px;height:84px;border-radius:17px;overflow:hidden;flex:none}
+.rec-body{flex:1;min-width:0}
+.rec-name{font-family:var(--font-serif);font-size:14.5px;line-height:1.34;font-weight:700;letter-spacing:-.015em;margin:3px 0 4px;word-break:keep-all;overflow-wrap:anywhere}
+.rec-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 3px}
+.rec-price{font-size:13.5px;font-weight:700;color:var(--ink)}
+.fit{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;line-height:1.3}
+.fit.is-ok{background:var(--gold-soft);color:var(--gold)}
+.fit.is-best{background:var(--rose-soft);color:var(--rose-deep)}
+.fit.is-over{background:transparent;color:var(--warn);border:1px solid var(--warn);padding:2px 7px}
+.rec-note{font-size:11px;color:var(--muted);margin:0 0 9px;word-break:keep-all}
+.rec-actions{display:flex;gap:7px}
+.btn-link,.btn-add{flex:1;height:36px;border-radius:12px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:3px;text-decoration:none;cursor:pointer;letter-spacing:-.01em;white-space:nowrap}
+.btn-link{border:1px solid var(--line-2);background:transparent;color:var(--ink)}
+.btn-link:active{background:var(--rose-soft)}
+.btn-add{border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn-add.is-on{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--bg)}
+
+.dock{position:fixed;left:50%;bottom:max(14px, env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 28px), 412px);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -18px rgba(35,28,30,.45);padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;z-index:30}
+.dock-info{flex:1;min-width:0}
+.dock-cap{font-size:11.5px;color:var(--ink-2);display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.dock-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.dock-bar i.is-over{background:linear-gradient(90deg,var(--rose),var(--warn))}
+.dock-btn{flex:none;height:44px;padding:0 15px;font-size:13px;border-radius:14px;white-space:nowrap;width:auto}
+.has-dock{padding-bottom:104px}
+
+.result-hero{text-align:center;padding:4px 0 16px}
+.pct-row{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.pct{font-family:var(--font-serif);font-size:62px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--rose-deep)}
+.pct-sub{font-size:15px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.pct-sub.is-over{color:var(--warn);font-size:12.5px;letter-spacing:0}
+.gauge{height:14px;border-radius:99px;background:var(--line);margin:14px 0 10px;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose) 0%,var(--gold) 100%);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.gauge i.is-over{background:linear-gradient(90deg,var(--rose),var(--warn))}
+.gauge-cap{font-size:13px;color:var(--ink-2);margin:0;word-break:keep-all}
+.gauge-cap b{color:var(--ink)}
+.cap-over{display:inline-block;color:var(--warn);font-weight:700}
+
+.type-card{border:1px solid var(--line);background:linear-gradient(135deg, var(--rose-soft) 0%, var(--card) 78%);border-radius:22px;padding:15px 17px;margin-bottom:20px}
+.type-card .eyebrow{margin-bottom:6px}
+.type-line{font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0 0 7px;line-height:1.35;word-break:keep-all}
+.coffee{font-size:12px;color:var(--ink-2);margin:0}
+.coffee b{color:var(--ink)}
+.coffee span{color:var(--muted)}
+
+.sec-title{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px;flex-wrap:wrap}
+.sec-title span{font-family:var(--font-serif);font-size:12px;color:var(--gold);letter-spacing:.08em}
+.sec-title em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--rose-deep);background:var(--rose-soft);padding:2px 8px;border-radius:99px}
+.sec-sub{font-size:11.5px;color:var(--muted);margin:-5px 0 11px;word-break:keep-all}
+.sec-sub b{color:var(--rose-deep)}
+.summary .sec-title:nth-of-type(2){margin-top:20px}
+.sum-card{display:flex;gap:13px;padding:13px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);align-items:center}
+.sum-art{width:72px;height:72px;border-radius:17px;overflow:hidden;flex:none}
+.sum-body{flex:1;min-width:0}
+.sum-name{font-family:var(--font-serif);font-size:15px;font-weight:700;margin:4px 0 3px;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere}
+.sum-price{margin:0 0 6px}
+.sum-price b{font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.sum-body .btn-link{height:30px;padding:0 12px;font-size:11.5px;flex:none;width:auto}
+
+.cta-row{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.foot-legal{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6;word-break:keep-all}
+body.dock-on .foot-legal{padding-bottom:96px}
+.foot-legal b{color:var(--ink-2)}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-14px);background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="back-btn" id="backBtn" data-action="back" hidden aria-label="뒤로">←</button>
+      <a class="brand" href="../index.html" style="text-decoration:none;color:inherit" aria-label="SILLAGE 홈으로">SILLAGE <small>실라주</small></a>
+    </div>
+    <div class="step-ind" id="stepInd">01 / 04</div>
+  </header>
+  <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
+  <main id="screen"></main>
+  <footer class="foot-legal" id="disclosure">
+    <p><b>기준가 안내</b> · 가격은 2026.12.24 카카오 선물하기 · 올리브영 공개 표시가 기준이며 쿠폰·카드 할인·재고에 따라 달라질 수 있어요. 각 상품의 <b>구경하기 ↗</b> 링크에서 실가격을 확인하세요.</p>
+    <p><b>대가성 안내(제휴 슬롯)</b> · 이 페이지의 상품 링크는 제휴 마케팅(쿠팡 파트너스 · 올리브영 쇼핑 큐레이터 등) 링크로 교체될 수 있으며, 구매 시 일정 수수료를 받을 수 있습니다. 표시된 인기·순위는 판매처 공개 랭킹 · 어워즈 기준입니다.</p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 상수 ---------- */
+var COFFEE = 4700;
+
+var PALETTES = {
+  woody:  ['#EFE6DA','#E0CDBB','#6A5646'],
+  floral: ['#F8E9EA','#EFD2D7','#9E5B66'],
+  citrus: ['#F8F1D9','#EBDDB0','#88763A'],
+  vanilla:['#F6EBE0','#EAD5C1','#98714F'],
+  cool:   ['#F6E7EF','#E6CBDC','#965B79'],
+  warm:   ['#FBEAE0','#F0CFBB','#A4644A'],
+  sheer:  ['#F7F2ED','#E7DFD5','#7A6A5F'],
+  dry:    ['#EAF1F5','#D0E0EA','#4D7183'],
+  glow:   ['#FCF1E4','#F1DCC0','#A47943'],
+  calm:   ['#EBF2E9','#D0E1CC','#54775A']
+};
+
+var FILTERS = {
+  scent: {
+    eyebrow:'SCENT FILTER',
+    q:'어떤 향 취향이세요?',
+    sub:'딱 맞는 향수를 구경시켜 드릴게요',
+    recNoun:'향',
+    options:[
+      {key:'woody',  emoji:'🌲', label:'우디·머스크',   sub:'나무결·머스크의 차분한 잔향'},
+      {key:'floral', emoji:'🌸', label:'플로럴·비누',   sub:'꽃·비누처럼 맑고 깨끗한 향'},
+      {key:'citrus', emoji:'🍋', label:'시트러스·상쾌', sub:'레몬·만다린의 톡 쏘는 상큼함'},
+      {key:'vanilla',emoji:'🍦', label:'바닐라·달달',   sub:'바닐라·머스크의 포근한 단맛'}
+    ]
+  },
+  makeup: {
+    eyebrow:'TONE FILTER',
+    q:'어떤 무드·톤이 잘 어울려요?',
+    sub:'톤에 맞는 립·치크를 구경시켜 드릴게요',
+    recNoun:'무드',
+    options:[
+      {key:'cool', emoji:'🩷', label:'쿨톤·핑크', sub:'로즈·모브·베리 핑크'},
+      {key:'warm', emoji:'🍑', label:'웜톤·코랄', sub:'피치·코랄·살구'},
+      {key:'sheer',emoji:'🤍', label:'투명·생얼', sub:'바른 듯 안 바른 듯, 립밤·광택'}
+    ]
+  },
+  skin: {
+    eyebrow:'SKIN FILTER',
+    q:'요즘 피부 고민 하나만 고른다면?',
+    sub:'고민에 맞는 세럼·크림을 구경시켜 드릴게요',
+    recNoun:'케어',
+    options:[
+      {key:'dry',  emoji:'💧', label:'속건조·장벽', sub:'속당김·수분 장벽'},
+      {key:'glow', emoji:'✨', label:'잡티·광채',   sub:'칙칙함·톤 광채'},
+      {key:'calm', emoji:'🌿', label:'진정·순함',   sub:'붉은기·예민함 진정'}
+    ]
+  }
+};
+
+var TYPE_LINES = {
+  scent: {
+    woody:  '우디·머스크 잔향에 진심인 무드 수집가',
+    floral: '비누처럼 맑은 플로럴 수집가',
+    citrus: '톡 쏘는 시트러스의 상큼한 큐레이터',
+    vanilla:'바닐라처럼 포근한 달콤함 수집가'
+  },
+  makeup: {
+    cool: '쿨톤·핑크를 완성하는 컬러 큐레이터',
+    warm: '복숭아빛 생기를 더하는 웜톤 메이크업 프로',
+    sheer:'바른 듯 안 바른 생얼 광채 수집가'
+  },
+  skin: {
+    dry:  '속건조까지 챙기는 수분 장벽 설계자',
+    glow: '광채·톤업을 놓치지 않는 글로우 수집가',
+    calm: '순한 진정 루틴을 고집하는 건식 수호자'
+  }
+};
+
+var OY = 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=';
+var OYS = 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=';
+var KG = 'https://gift.kakao.com/product/';
+function oys(q){ return OYS + encodeURIComponent(q); }
+
+/* ---------- 상품 데이터 (2026-12-24 카카오 선물하기 · 올리브영 표시가 확인) ---------- */
+var ITEMS = [
+  /* ---- 메인 픽 : 3만 원 티어 ---- */
+  {id:'loc', brand:'록시땅', name:'홀리데이 미니 핸드 크림 6종 키트', price:29920, was:34000, type:'scent', tags:['floral','vanilla'], tier:30000, src:'카카오 선물하기', url:KG+'14155148', note:'시어·아몬드·체리블라썸 미니 6종 키트'},
+  {id:'lrp', brand:'라로슈포제', name:'시카플라스트 밤 B5+ 100ml 어워즈 기획', price:29300, type:'skin', tags:['dry','calm'], tier:30000, src:'올리브영', url:oys('라로슈포제 시카플라스트 밤 B5+ 100ml 어워즈 기획'), note:'시카·판테놀 보습 진정 밤 (+토너·세럼 증정)'},
+  {id:'fresh', brand:'프레시안', name:'에그라이크 크림 블러쉬 어워즈 한정기획', price:19700, type:'makeup', pal:'warm', tags:['cool','warm'], tier:30000, src:'올리브영', url:oys('프레시안 에그라이크 크림 블러쉬'), note:'수채화처럼 맑게 번지는 크림 치크'},
+  {id:'one', brand:'원씽', name:'병풀 수분 세럼 80ml', price:14900, was:17900, type:'skin', tags:['calm','dry'], tier:30000, src:'올리브영', url:OY+'A000000162783', note:'병풀 진정 + 가벼운 수분 젤 세럼'},
+
+  /* ---- 메인 픽 : 5만 원 티어 ---- */
+  {id:'dior', brand:'디올', name:'어딕트 립 글로우 3.2g (각인)', price:50000, type:'makeup', pal:'cool', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'2259144', note:'23컬러 핑크 립밤 · 무료 각인 · 선물포장'},
+  {id:'ysl', brand:'입생로랑', name:'캔디글로우 립밤', price:49000, type:'makeup', pal:'warm', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'9623909', note:'촉촉한 광택 데일리 립밤 · 각인+포장'},
+  {id:'hera', brand:'헤라', name:'NEW 누드 립밤', price:36000, was:40000, type:'makeup', pal:'warm', tags:['cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'13873329', note:'수분 플럼핑 누드 8컬러 (+미러·미니 증정)'},
+  {id:'jm', brand:'조말론 런던', name:'핸드 크림 30ml (선물포장)', price:30600, was:34000, type:'scent', pal:'citrus', tags:['floral','citrus','woody'], tier:50000, src:'카카오 선물하기', url:KG+'9245998', note:'피오니·라임바질·잉글리쉬오크 등 6종 선택'},
+
+  /* ---- 메인 픽 : 7만 원 티어 ---- */
+  {id:'prada', brand:'프라다 뷰티', name:'립 밤 3.8g (각인/선물포장)', price:60000, type:'makeup', pal:'cool', tags:['sheer','cool'], tier:70000, src:'카카오 선물하기', url:KG+'10163868', note:'컬러 틴티드 명품 립밤 4컬러 · 각인 가능'},
+  {id:'tambu', brand:'탬버린즈', name:'에그 퍼퓸 14ml', price:48000, type:'scent', tags:['woody','floral','citrus','vanilla'], tier:70000, src:'탬버린즈 공식', url:'https://www.tamburins.com/kr/item/12001167/', note:'블루히노키·카모·레이트어텀 4종'},
+  {id:'nonfic', brand:'논픽션', name:'바디로션 & 핸드크림 미니 세트 (3종 택1)', price:34000, type:'scent', tags:['woody','vanilla'], tier:70000, src:'카카오 선물하기', url:KG+'7105045', note:'상탈·젠틀나잇 미니 세트 (+미니향수 증정)'},
+  {id:'obge', brand:'오브제', name:'퍼퓸 4종 50ml', price:36900, was:55000, type:'scent', tags:['woody','citrus','vanilla'], tier:70000, src:'올리브영', url:OY+'A000000263781', note:'누아르앰버·재즈머스크·베르가못레인 (12/24 하루특가)'},
+
+  /* ---- 취향 추천 : 향 ---- */
+  {id:'nfhand', brand:'논픽션', name:'핸드크림 50ml (홀리데이 6종 택1)', price:26000, type:'scent', tags:['woody','floral','vanilla'], src:'카카오 선물하기', url:'https://gift.kakao.com/page/37283', note:'상탈크림·젠틀나잇·로즈페일 6종'},
+  {id:'p912', brand:'912', name:'니치향수 오드퍼퓸 40ml (8종 택1)', price:15580, was:20000, type:'scent', tags:['woody','floral'], src:'올리브영', url:OY+'A000000267687', note:'화이트블랑·블랙베리 등 8종 · 리뷰 4.9'},
+  {id:'etlier', brand:'에틀리에', name:'오 드 퍼퓸 바닐라앤라벤더 30ml', price:16900, was:21000, type:'scent', tags:['vanilla','floral'], src:'올리브영', url:OY+'A000000248076', note:'바닐라·라벤더 포근한 달콤함 · 엔믹스배이 픽'},
+
+  /* ---- 취향 추천 : 스킨케어 ---- */
+  {id:'prime', brand:'프리메이', name:'진정한 수분 세럼 50ml (+크림 30ml)', price:9800, was:14000, type:'skin', tags:['dry','calm'], src:'올리브영', url:OY+'A000000251844', note:'수분 진정 세럼 + 수분 크림 30ml'},
+  {id:'mediheal', brand:'메디힐', name:'에센셜 마스크팩 10+1매 (7종 골라담기)', price:9950, was:20000, type:'skin', tags:['glow','dry'], src:'올리브영', url:oys('메디힐 에센셜 마스크팩 10+1매'), note:'15년 연속 1위 · 7종 골라담기'},
+  {id:'toriden_m', brand:'토리든', name:'다이브인 마스크 10매 어워즈 기획', price:14600, type:'skin', tags:['dry'], src:'올리브영', url:oys('토리든 다이브인 마스크 10매 어워즈'), note:'저분자 히알루론 수분 마스크 10매'},
+  {id:'esnature', brand:'에스네이처', name:'아쿠아 스쿠알란 수분크림 60ml 더블기획', price:21500, was:43000, type:'skin', tags:['dry','calm'], src:'올리브영', url:oys('에스네이처 아쿠아 스쿠알란 수분크림'), note:'4년 연속 수상 · 수분천재 크림'},
+  {id:'abib', brand:'아비브', name:'어성초 테카 캡슐 세럼 50ml 더블기획', price:26820, was:48000, type:'skin', tags:['calm'], src:'올리브영', url:oys('아비브 어성초 테카 캡슐 세럼 카밍 드롭'), note:'어성초 진정 카밍 드롭 더블기획'},
+  {id:'anua', brand:'아누아', name:'TXA 나이아신 흔적 세럼 30ml 더블기획', price:26900, was:64000, type:'skin', tags:['glow'], src:'올리브영', url:oys('아누아 TXA 나이아신 흔적 세럼'), note:'흔적·잡티 토닝 세럼 + 크림 30ml'},
+  {id:'toriden_s', brand:'토리든', name:'다이브인 저분자 히알루론산 세럼 50ml 한정기획', price:34500, was:50000, type:'skin', tags:['dry'], src:'올리브영', url:oys('토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈'), note:'리필·크림 4종까지 붙은 어워즈 기획'},
+  {id:'gudal', brand:'구달', name:'청귤 비타C 잡티케어 세럼 알파 50ml 기획', price:36900, was:63000, type:'skin', tags:['glow'], src:'올리브영', url:oys('구달 청귤 비타C 잡티케어 세럼 알파'), note:'2026 어워즈 1등 잡티 세럼 (+니들패치)'},
+
+  /* ---- 취향 추천 : 립·메이크업 ---- */
+  {id:'amuse', brand:'어뮤즈', name:'듀 세럼 리퀴드 블러쉬 (9종 택1)', price:15300, was:18000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000263020', note:'세럼광 리퀴드 치크 · 9컬러'},
+  {id:'romand', brand:'롬앤', name:'글래스팅 멜팅 밤', price:9900, was:13000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000175795', note:'12월 올영픽 · 글래스 광택 멜팅 립밤'},
+  {id:'hera_gloss', brand:'헤라', name:'센슈얼 누드 글로스 17 Colors', price:32300, type:'makeup', tags:['warm','sheer'], src:'올리브영', url:oys('헤라 센슈얼 누드 글로스'), note:'누드 17컬러 글로스 기획/단품'},
+  {id:'koringko', brand:'코링코', name:'톡톡하라 노글루 속눈썹 20종 택1', price:14900, type:'makeup', tags:['sheer'], src:'올리브영', url:oys('코링코 톡톡하라 노글루 속눈썹'), note:'2026 어워즈 1등 속눈썹 · 노글루'},
+  {id:'bringgreen', brand:'브링그린', name:'대나무 히알루 립 에센스 2입 기획 (보습+컬러)', price:6400, was:9800, type:'makeup', tags:['sheer'], src:'올리브영', url:OY+'A000000204983', note:'촉촉 립에센스 2입 · 보습+컬러'}
+];
+
+var ITEM_MAP = {};
+ITEMS.forEach(function(it){ ITEM_MAP[it.id] = it; });
+
+var TIERS = {
+  30000: ['loc','lrp','fresh','one'],
+  50000: ['dior','ysl','hera','jm'],
+  70000: ['prada','tambu','nonfic','obge']
+};
+
+var STEP_META = {
+  start:   {ind:'01 / 04', pct:10},
+  bracket: {ind:'02 / 04', pct:40},
+  filter:  {ind:'03 / 04', pct:70},
+  result:  {ind:'04 / 04', pct:100}
+};
+
+/* ---------- 상태 ---------- */
+var state = {
+  step:'start',
+  budget:50000,
+  bonus:0,
+  round:0,
+  winners:[],
+  mainPick:null,
+  filterKey:null,
+  recs:[],
+  added:[],          /* Set 대신 배열 (직렬화 친화) */
+  busy:false,
+  copyTimer:null,
+  toastTimer:null
+};
+function hasAdded(id){ return state.added.indexOf(id) !== -1; }
+function addItem(id){ if(!hasAdded(id)) state.added.push(id); }
+function removeItem(id){ state.added = state.added.filter(function(x){ return x !== id; }); }
+function addedSum(){ return state.added.reduce(function(s,id){ return s + (ITEM_MAP[id] ? ITEM_MAP[id].price : 0); }, 0); }
+function totalBudget(){ return state.budget + state.bonus; }
+function getItem(id){ return ITEM_MAP[id]; }
+function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---------- 아트 SVG ---------- */
+function paletteFor(item){ return PALETTES[item.pal || item.tags[0]] || PALETTES.sheer; }
+function artSVG(item){
+  var p = paletteFor(item), ink = p[2];
+  var motif = '';
+  if(item.type === 'scent'){
+    motif = '<circle cx="86" cy="24" r="16" fill="#fff" opacity=".28"/>' +
+      '<rect x="44" y="38" width="38" height="46" rx="11" fill="#fff" opacity=".62"/>' +
+      '<rect x="54" y="20" width="18" height="15" rx="4" fill="' + ink + '" opacity=".72"/>' +
+      '<rect x="50" y="52" width="26" height="18" rx="4" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".55"/>' +
+      '<rect x="56" y="57" width="14" height="1.6" rx=".8" fill="' + ink + '" opacity=".5"/>' +
+      '<rect x="59" y="61.5" width="8" height="1.6" rx=".8" fill="' + ink + '" opacity=".4"/>' +
+      '<path d="M90 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="' + ink + '" opacity=".45"/>';
+  } else if(item.type === 'makeup'){
+    motif = '<circle cx="86" cy="26" r="14" fill="#fff" opacity=".3"/>' +
+      '<rect x="50" y="42" width="24" height="42" rx="6" fill="#fff" opacity=".62"/>' +
+      '<path d="M55 42 L55 25 Q55 20 61 18 L69 15 L69 42 Z" fill="' + ink + '" opacity=".68"/>' +
+      '<rect x="54" y="58" width="16" height="2.4" rx="1.2" fill="' + ink + '" opacity=".4"/>' +
+      '<rect x="54" y="65" width="16" height="2.4" rx="1.2" fill="' + ink + '" opacity=".25"/>' +
+      '<path d="M88 56 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".45"/>';
+  } else {
+    motif = '<circle cx="86" cy="24" r="16" fill="#fff" opacity=".3"/>' +
+      '<rect x="46" y="36" width="32" height="48" rx="10" fill="#fff" opacity=".62"/>' +
+      '<rect x="55" y="19" width="14" height="18" rx="4" fill="' + ink + '" opacity=".72"/>' +
+      '<path d="M62 46 c0 0 8 9 8 15 a8 8 0 1 1 -16 0 c0 -6 8 -15 8 -15z" fill="' + ink + '" opacity=".45"/>' +
+      '<circle cx="88" cy="60" r="3" fill="' + ink + '" opacity=".35"/>';
+  }
+  return '<svg class="art-svg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">' + motif + '</svg>';
+}
+function artInitial(item){
+  var p = paletteFor(item);
+  var ch = (item.brand || '·').trim().charAt(0);
+  return '<span class="art-initial" style="color:' + p[2] + '" aria-hidden="true">' + esc(ch) + '</span>';
+}
+function artInner(item){ return artSVG(item) + artInitial(item); }
+function artBg(item){
+  var p = paletteFor(item);
+  return 'background:linear-gradient(135deg,' + p[0] + ' 0%,' + p[1] + ' 100%)';
+}
+
+/* ---------- 계산 ---------- */
+function gaugeData(){
+  var main = getItem(state.mainPick);
+  var total = totalBudget();
+  var spent = (main ? main.price : 0) + addedSum();
+  var rawPct = total ? (spent / total) * 100 : 0;
+  return {total:total, spent:spent, pct:Math.round(rawPct), rawPct:rawPct, over:spent - total, base:state.budget, bonus:state.bonus};
+}
+function currentRemaining(excludeId){
+  var main = getItem(state.mainPick);
+  if(!main) return 0;
+  var spent = main.price;
+  for(var i = 0; i < state.added.length; i++){
+    var id = state.added[i];
+    if(id === excludeId) continue;
+    spent += ITEM_MAP[id] ? ITEM_MAP[id].price : 0;
+  }
+  return totalBudget() - spent;
+}
+function typeLine(main, g){
+  var base = (TYPE_LINES[main.type] && TYPE_LINES[main.type][state.filterKey]) || '취향이 분명한 뷰티 수집가';
+  var prefix;
+  if(g.over > 0) prefix = '지름신 강림 ';
+  else if(g.pct >= 95) prefix = '실속 있는 ';
+  else if(g.pct >= 85) prefix = '알뜰한 ';
+  else prefix = '취향 확실한 ';
+  return prefix + base;
+}
+function pickRecs(type, key, excludeId, rem){
+  var cands = ITEMS.filter(function(i){ return i.type === type && i.tags.indexOf(key) !== -1 && i.id !== excludeId; });
+  cands.sort(function(a, b){
+    var fa = a.price <= rem ? 0 : 1, fb = b.price <= rem ? 0 : 1;
+    if(fa !== fb) return fa - fb;
+    if(fa === 0) return b.price - a.price;   /* 예산 안: 남는 돈이 적은(꽉 채우는) 순 */
+    return a.price - b.price;               /* 예산 밖: 초과가 적은 순 */
+  });
+  return cands.slice(0, 3);
+}
+function refreshRecs(){
+  var main = getItem(state.mainPick);
+  if(!main || !state.filterKey){ state.recs = []; return; }
+  var rem = totalBudget() - main.price;
+  state.recs = pickRecs(main.type, state.filterKey, main.id, rem);
+  var ids = state.recs.map(function(r){ return r.id; });
+  state.added = state.added.filter(function(id){ return ids.indexOf(id) !== -1; });
+}
+
+/* ---------- HTML 조각 ---------- */
+function startHTML(){
+  return '<section class="screen-body">' +
+    '<p class="eyebrow">SILLAGE BEAUTY EDIT · 2026.12.24</p>' +
+    '<h1 class="display">오늘 쏠 뷰티,<br><em>예산 꽉</em> 채워서.</h1>' +
+    '<p class="lede">3만·5만·7만 원 예산을 고르고 4강 토너먼트로 메인 픽 하나만 고르세요. 남은 돈에 맞는 실상품까지 골라 드릴게요.</p>' +
+    heroArt() +
+    '<div class="budget-block">' +
+      '<p class="field-label">오늘의 예산</p>' +
+      '<div class="budget-row" role="radiogroup" aria-label="예산 선택">' +
+        budgetChip(30000, '3만 원', '가볍게') +
+        budgetChip(50000, '5만 원', '인기') +
+        budgetChip(70000, '7만 원', '럭셔리') +
+      '</div>' +
+    '</div>' +
+    '<button class="btn btn-primary btn-lg" data-action="start">가볍게 시작하기 <span>→</span></button>' +
+    '<p class="micro center">4강 3클릭 → 취향 필터 → 결과 카드까지 10초 · 가격은 2026.12.24 기준</p>' +
+  '</section>';
+}
+function budgetChip(v, label, sub){
+  var on = state.budget === v;
+  return '<button class="budget-chip' + (on ? ' is-on' : '') + '" data-action="budget" data-budget="' + v + '" role="radio" aria-checked="' + on + '">' +
+    '<b>' + label + '</b><span>' + sub + '</span></button>';
+}
+function heroArt(){
+  return '<div class="hero-art" aria-hidden="true">' +
+  '<svg class="hero-svg" viewBox="0 0 360 168">' +
+    '<defs>' +
+      '<linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E6E4"/><stop offset="1" stop-color="#EBC8C3"/></linearGradient>' +
+      '<linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EDE2"/><stop offset="1" stop-color="#E6D1BA"/></linearGradient>' +
+      '<linearGradient id="hg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1EBE4"/><stop offset="1" stop-color="#DED1C3"/></linearGradient>' +
+    '</defs>' +
+    '<circle cx="312" cy="34" r="17" fill="#B8926A" opacity=".22"/>' +
+    '<circle cx="332" cy="70" r="5" fill="#C97A7E" opacity=".35"/>' +
+    '<path d="M18 168 V86 a54 54 0 0 1 108 0 V168 Z" fill="url(#hg1)"/>' +
+    '<path d="M138 168 V64 a48 48 0 0 1 96 0 V168 Z" fill="url(#hg2)"/>' +
+    '<path d="M246 168 V98 a42 42 0 0 1 84 0 V168 Z" fill="url(#hg3)"/>' +
+    /* 왼쪽 아치: 립스틱 */
+    '<rect x="56" y="112" width="32" height="40" rx="7" fill="#fff" opacity=".72"/>' +
+    '<path d="M64 112 L64 88 Q64 82 71 80 L81 76 L81 112 Z" fill="#A65561" opacity=".72"/>' +
+    '<rect x="62" y="124" width="20" height="2.6" rx="1.3" fill="#A65561" opacity=".4"/>' +
+    /* 가운데 아치: 퍼퓸 보틀 */
+    '<circle cx="222" cy="76" r="12" fill="#fff" opacity=".35"/>' +
+    '<rect x="166" y="92" width="40" height="56" rx="12" fill="#fff" opacity=".7"/>' +
+    '<rect x="177" y="70" width="18" height="23" rx="4" fill="#8B6B4E" opacity=".75"/>' +
+    '<rect x="172" y="108" width="28" height="20" rx="4" fill="none" stroke="#8B6B4E" stroke-width="1.4" opacity=".55"/>' +
+    '<rect x="178" y="114" width="16" height="1.8" rx=".9" fill="#8B6B4E" opacity=".5"/>' +
+    '<rect x="181" y="119" width="10" height="1.8" rx=".9" fill="#8B6B4E" opacity=".4"/>' +
+    /* 오른쪽 아치: 드로퍼 세럼 */
+    '<rect x="268" y="114" width="34" height="44" rx="10" fill="#fff" opacity=".7"/>' +
+    '<rect x="278" y="98" width="14" height="18" rx="4" fill="#6E6258" opacity=".72"/>' +
+    '<path d="M285 124 c0 0 8 9 8 15 a8 8 0 1 1 -16 0 c0 -6 8 -15 8 -15z" fill="#6E6258" opacity=".45"/>' +
+    '<path d="M120 44 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2z" fill="#B8926A" opacity=".55"/>' +
+  '</svg></div>';
+}
+
+function bracketHTML(){
+  var tier = TIERS[state.budget];
+  var aId, bId, matchLabel, rLabel;
+  if(state.round === 0){ aId = tier[0]; bId = tier[1]; matchLabel = '4강 · 1경기'; }
+  else if(state.round === 1){ aId = tier[2]; bId = tier[3]; matchLabel = '4강 · 2경기'; }
+  else { aId = state.winners[0]; bId = state.winners[1]; matchLabel = '결승 · 오늘의 메인 픽'; }
+  var rounds = ['4강 1경기','4강 2경기','결승'];
+  var dots = rounds.map(function(t, i){
+    var cls = i < state.round ? 'is-done' : (i === state.round ? 'is-on' : '');
+    return '<div class="rd ' + cls + '"><i></i><span>' + t + '</span></div>';
+  }).join('');
+  return '<section class="screen-body bracket-body">' +
+    '<div class="step-head">' +
+      '<p class="eyebrow">STEP 2 · MAIN PICK · ' + fmt(state.budget) + '원</p>' +
+      '<h2 class="h2">' + matchLabel + '</h2>' +
+      '<p class="sub">더 끌리는 한 점만 골라 주세요. 3클릭이면 오늘의 메인 픽 완성.</p>' +
+      '<div class="round-dots">' + dots + '</div>' +
+    '</div>' +
+    '<div class="vs-row">' +
+      pickCardHTML(getItem(aId)) +
+      '<div class="vs-badge" aria-hidden="true">VS</div>' +
+      pickCardHTML(getItem(bId)) +
+    '</div>' +
+    '<p class="micro center">기준가 · 카드를 탭하면 다음 경기로 넘어가요</p>' +
+  '</section>';
+}
+function pickCardHTML(item){
+  return '<button class="pick-card" type="button" data-action="pick" data-id="' + item.id + '">' +
+    '<div class="art" style="' + artBg(item) + '">' + artInner(item) + '</div>' +
+    '<div class="pick-body">' +
+      '<p class="brand-line"><span class="brand-name">' + esc(item.brand) + '</span><span class="src">' + esc(item.src) + '</span></p>' +
+      '<h3 class="p-name">' + esc(item.name) + '</h3>' +
+      '<p class="p-note">' + esc(item.note) + '</p>' +
+      '<div class="p-foot"><p class="p-price"><b>' + fmt(item.price) + '</b>원</p><span class="pick-cta">이걸로 →</span></div>' +
+    '</div>' +
+  '</button>';
+}
+
+function filterHTML(){
+  var main = getItem(state.mainPick);
+  var f = FILTERS[main.type];
+  var rem = totalBudget() - main.price - addedSum();
+  var baseRem = state.budget - main.price;
+  var opt = state.filterKey ? findOption(f, state.filterKey) : null;
+  var opts = f.options.map(function(o){
+    var on = state.filterKey === o.key;
+    return '<button class="opt-btn' + (on ? ' is-on' : '') + '" data-action="filter" data-key="' + o.key + '" aria-pressed="' + on + '">' +
+      '<span class="opt-emoji" aria-hidden="true">' + o.emoji + '</span>' +
+      '<span class="opt-text"><span class="opt-label">' + o.label + '</span><span class="opt-sub">' + o.sub + '</span></span>' +
+      '<span class="opt-check" aria-hidden="true"></span></button>';
+  }).join('');
+  return '<section class="screen-body' + (opt ? ' has-dock' : '') + '">' +
+    '<div class="step-head">' +
+      '<p class="eyebrow">STEP 3 · ' + f.eyebrow + '</p>' +
+      '<h2 class="h2">' + f.q + '</h2>' +
+      '<p class="sub">' + f.sub + '</p>' +
+    '</div>' +
+    '<div class="main-mini">' +
+      '<div class="mini-art" style="' + artBg(main) + '">' + artInner(main) + '</div>' +
+      '<div class="mini-info">' +
+        '<p class="mini-label">오늘의 메인 픽</p>' +
+        '<p class="mini-name">' + esc(main.brand) + ' ' + esc(main.name) + '</p>' +
+        '<p class="mini-price"><b>' + fmt(main.price) + '원</b> · 남은 예산 <b>' + fmt(Math.max(rem, 0)) + '원</b>' + (state.bonus ? ' <span>(+보너스 ' + fmt(state.bonus) + ')</span>' : '') + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="opt-list" role="group" aria-label="취향 선택">' + opts + '</div>' +
+    (baseRem < 5000 ? bonusHTML() : '') +
+    (opt ? recSectionHTML(f, opt, main) : '<p class="hint">취향 하나만 고르면, 딱 맞는 실상품을 구경시켜 드려요.</p>') +
+    '<p class="restart-line"><button class="text-btn" type="button" data-action="restart">↺ 처음부터 다시 고르기</button></p>' +
+  '</section>' +
+  (opt ? dockHTML() : '');
+}
+function findOption(f, key){
+  for(var i = 0; i < f.options.length; i++){ if(f.options[i].key === key) return f.options[i]; }
+  return null;
+}
+function bonusHTML(){
+  var main = getItem(state.mainPick);
+  var baseRem = state.budget - main.price;
+  var on = state.bonus > 0;
+  var title = baseRem <= 0 ? '이미 100% 꽉 찼어요!' : ('잔액이 ' + fmt(baseRem) + '원뿐이에요');
+  return '<div class="bonus' + (on ? ' is-on' : '') + '">' +
+    '<div class="bonus-txt"><b>' + title + '</b><span>' + (on ? '＋1만원 보너스 예산이 켜졌어요. 아래 추천에서 골라 담아 보세요.' : '＋1만원 소확행 보너스 예산을 켜고 채워볼까요?') + '</span></div>' +
+    '<button class="switch" data-action="bonus" aria-pressed="' + on + '">' + (on ? '켜짐 ✓' : '＋1만원') + '</button>' +
+  '</div>';
+}
+function recSectionHTML(f, opt, main){
+  var rem = totalBudget() - main.price - addedSum();
+  return '<section class="rec-section" id="recSection">' +
+    '<div class="rec-head">' +
+      '<p class="eyebrow">PICKED FOR YOU · ' + opt.emoji + ' ' + opt.label + '</p>' +
+      '<p class="rec-sub">남은 <b>' + fmt(Math.max(rem, 0)) + '원</b> 기준으로 고른 ' + f.recNoun + ' ' + state.recs.length + '개 · 가까운 순</p>' +
+    '</div>' +
+    '<div class="rec-list">' + state.recs.map(recCardHTML).join('') + '</div>' +
+    '<p class="micro">탭하면 판매처로 이동해요 · 가격은 2026.12.24 기준가</p>' +
+  '</section>';
+}
+function recCardHTML(item){
+  return '<article class="rec-card" data-id="' + item.id + '">' +
+    '<div class="rec-art" style="' + artBg(item) + '">' + artInner(item) + '</div>' +
+    '<div class="rec-body">' +
+      '<p class="brand-line"><span class="brand-name">' + esc(item.brand) + '</span><span class="src">' + esc(item.src) + '</span></p>' +
+      '<h4 class="rec-name">' + esc(item.name) + '</h4>' +
+      '<div class="rec-meta"><span class="rec-price">' + fmt(item.price) + '원</span><span class="fit is-ok"></span></div>' +
+      '<p class="rec-note">' + esc(item.note) + '</p>' +
+      '<div class="rec-actions">' +
+        '<a class="btn-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">구경하기 ↗</a>' +
+        '<button class="btn-add" type="button" data-action="toggle-add" data-id="' + item.id + '" aria-pressed="false">＋ 담기</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function dockHTML(){
+  return '<div class="dock">' +
+    '<div class="dock-info"><span class="dock-cap" id="dockCap"></span><div class="dock-bar"><i id="dockFill"></i></div></div>' +
+    '<button class="btn btn-primary dock-btn" data-action="to-result">결과 카드 보기 →</button>' +
+  '</div>';
+}
+
+function resultHTML(){
+  var main = getItem(state.mainPick);
+  var f = FILTERS[main.type];
+  var opt = findOption(f, state.filterKey);
+  return '<section class="screen-body">' +
+    '<div class="step-head center">' +
+      '<p class="eyebrow">STEP 4 · YOUR BEAUTY BUDGET</p>' +
+      '<h2 class="h2">오늘의 뷰티 예산, 완성.</h2>' +
+    '</div>' +
+    '<div class="result-hero">' +
+      '<div class="pct-row"><span class="pct" id="pctBig">0%</span><span class="pct-sub" id="pctSub">찰칵!</span></div>' +
+      '<div class="gauge" id="gauge" role="progressbar" aria-label="예산 채운 정도" aria-valuemin="0" aria-valuemax="100"><i id="gaugeFill"></i></div>' +
+      '<p class="gauge-cap" id="gaugeCap"></p>' +
+    '</div>' +
+    '<div class="type-card">' +
+      '<p class="eyebrow">TODAY\'S TYPE</p>' +
+      '<p class="type-line" id="typeLine">…</p>' +
+      '<p class="coffee" id="coffeeLine">☕ …</p>' +
+    '</div>' +
+    '<section class="summary">' +
+      '<p class="sec-title"><span>01</span> 메인 픽</p>' +
+      '<div class="sum-card">' +
+        '<div class="sum-art" style="' + artBg(main) + '">' + artInner(main) + '</div>' +
+        '<div class="sum-body">' +
+          '<p class="brand-line"><span class="brand-name">' + esc(main.brand) + '</span><span class="src">' + esc(main.src) + '</span></p>' +
+          '<h3 class="sum-name">' + esc(main.name) + '</h3>' +
+          '<p class="sum-price"><b>' + fmt(main.price) + '</b>원</p>' +
+          '<a class="btn-link" href="' + esc(main.url) + '" target="_blank" rel="noopener">구경하기 ↗</a>' +
+        '</div>' +
+      '</div>' +
+      '<p class="sec-title"><span>02</span> 내 취향 맞춤 구경 추천 <em>' + opt.emoji + ' ' + opt.label + '</em></p>' +
+      '<p class="sec-sub">마음에 드는 걸 <b>담기</b> 하면 게이지에 바로 합산돼요.</p>' +
+      '<div class="rec-list" id="recList">' + state.recs.map(recCardHTML).join('') + '</div>' +
+    '</section>' +
+    '<div class="cta-row">' +
+      '<button class="btn btn-primary" id="copyBtn" data-action="copy">스레드에 결과 복사</button>' +
+      '<button class="btn btn-ghost" data-action="restart">다시 고르기</button>' +
+    '</div>' +
+    '<p class="micro center">가격은 2026.12.24 카카오 선물하기 · 올리브영 표시가 기준이며 실시간 변동될 수 있어요.</p>' +
+  '</section>';
+}
+
+/* ---------- 동기화 (게이지 · 배지 · 담기 상태) ---------- */
+function fitBadge(item){
+  var gap = currentRemaining(item.id) - item.price;
+  var added = hasAdded(item.id);
+  if(gap < 0) return {text:'+' + fmt(-gap) + '원 초과', cls:'is-over'};
+  if(gap === 0) return {text:'예산 딱 맞아요!', cls:'is-best'};
+  if(added) return {text:'담김 · ' + fmt(gap) + '원 남음', cls:'is-ok'};
+  var rem = currentRemaining(null);
+  var bestId = null, bestGap = Infinity;
+  for(var i = 0; i < state.recs.length; i++){
+    var r = state.recs[i];
+    if(hasAdded(r.id)) continue;
+    var gp = rem - r.price;
+    if(gp >= 0 && gp < bestGap){ bestGap = gp; bestId = r.id; }
+  }
+  if(bestId === item.id) return {text:'예산 딱 · ' + fmt(gap) + '원 남음', cls:'is-best'};
+  return {text:fmt(gap) + '원 남음', cls:'is-ok'};
+}
+function capHTML(g){
+  var tail;
+  if(g.over > 0) tail = ' <span class="cap-over">(예산 ' + fmt(g.over) + '원 초과)</span>';
+  else tail = ' 찰칵!';
+  if(g.bonus > 0){
+    return '예산 ' + fmt(g.base) + '원 + 보너스 ' + fmt(g.bonus) + '원 = ' + fmt(g.total) + '원 중 <b>' + fmt(g.spent) + '원</b> · ' + g.pct + '%' + tail;
+  }
+  return fmt(g.total) + '원 중 <b>' + fmt(g.spent) + '원</b> · ' + g.pct + '%' + tail;
+}
+function syncGauge(animate){
+  var main = getItem(state.mainPick);
+  if(!main) return;
+  var g = gaugeData();
+  var pctEl = document.getElementById('pctBig');
+  if(pctEl){
+    pctEl.textContent = g.pct + '%';
+    var sub = document.getElementById('pctSub');
+    sub.textContent = g.over > 0 ? ('예산 +' + fmt(g.over) + '원 초과') : '찰칵!';
+    sub.classList.toggle('is-over', g.over > 0);
+    var fill = document.getElementById('gaugeFill');
+    fill.classList.toggle('is-over', g.over > 0);
+    var target = Math.max(0, Math.min(g.pct, 100)) + '%';
+    if(animate){
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      void fill.offsetWidth;
+      fill.style.transition = '';
+      fill.style.width = target;
+    } else {
+      fill.style.width = target;
+    }
+    var gEl = document.getElementById('gauge');
+    if(gEl) gEl.setAttribute('aria-valuenow', String(Math.min(g.pct, 100)));
+    document.getElementById('gaugeCap').innerHTML = capHTML(g);
+    document.getElementById('typeLine').textContent = typeLine(main, g);
+    document.getElementById('coffeeLine').innerHTML = '☕ 아메리카노 <b>' + (g.spent / COFFEE).toFixed(1) + '잔</b> 값 <span>· 한 잔 ' + fmt(COFFEE) + '원 기준</span>';
+  }
+  var dockCap = document.getElementById('dockCap');
+  if(dockCap){
+    dockCap.textContent = g.over > 0
+      ? (fmt(g.total) + '원 중 ' + fmt(g.spent) + '원 · 예산 ' + fmt(g.over) + '원 초과')
+      : (fmt(g.total) + '원 중 ' + fmt(g.spent) + '원 · ' + g.pct + '% 찰칵!');
+    var df = document.getElementById('dockFill');
+    if(df){
+      df.style.width = Math.max(0, Math.min(g.pct, 100)) + '%';
+      df.classList.toggle('is-over', g.over > 0);
+    }
+  }
+  var cards = document.querySelectorAll('.rec-card');
+  for(var i = 0; i < cards.length; i++){
+    var card = cards[i];
+    var id = card.getAttribute('data-id');
+    var item = ITEM_MAP[id];
+    if(!item) continue;
+    var added = hasAdded(id);
+    card.classList.toggle('is-added', added);
+    var btn = card.querySelector('.btn-add');
+    if(btn){
+      btn.textContent = added ? '✓ 담김' : '＋ 담기';
+      btn.classList.toggle('is-on', added);
+      btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+    }
+    var fit = card.querySelector('.fit');
+    if(fit){
+      var b = fitBadge(item);
+      fit.textContent = b.text;
+      fit.className = 'fit ' + b.cls;
+    }
+  }
+}
+
+/* ---------- 렌더 ---------- */
+function render(scrollTop){
+  var meta = STEP_META[state.step];
+  document.getElementById('stepInd').textContent = meta.ind;
+  document.getElementById('progFill').style.width = meta.pct + '%';
+  var backBtn = document.getElementById('backBtn');
+  backBtn.hidden = (state.step === 'start') || (state.step === 'bracket' && state.round === 0);
+  document.body.classList.toggle('dock-on', state.step === 'filter' && !!state.filterKey);
+  var screen = document.getElementById('screen');
+  if(state.step === 'start') screen.innerHTML = startHTML();
+  else if(state.step === 'bracket') screen.innerHTML = bracketHTML();
+  else if(state.step === 'filter') screen.innerHTML = filterHTML();
+  else if(state.step === 'result') screen.innerHTML = resultHTML();
+  if(state.step === 'result') syncGauge(true);
+  else if(state.step === 'filter') syncGauge(false);
+  if(scrollTop) window.scrollTo(0, 0);
+}
+
+/* ---------- 동작 ---------- */
+function goStart(){
+  state.step = 'start';
+  resetFlow(0);
+  render(true);
+}
+function resetFlow(bonus){
+  state.round = 0; state.winners = []; state.mainPick = null; state.filterKey = null;
+  state.recs = []; state.added = []; state.bonus = bonus || 0; state.busy = false;
+}
+function startFlow(){
+  resetFlow(0);
+  state.step = 'bracket';
+  render(true);
+}
+function pick(id){
+  if(state.busy) return;
+  state.busy = true;
+  var card = document.querySelector('.pick-card[data-id="' + id + '"]');
+  if(card) card.classList.add('is-picked');
+  setTimeout(function(){
+    state.busy = false;
+    if(state.round < 2){
+      state.winners.push(id);
+      state.round++;
+      render(true);
+    } else {
+      state.mainPick = id;
+      state.filterKey = null; state.recs = []; state.added = []; state.bonus = 0;
+      state.step = 'filter';
+      render(true);
+    }
+  }, 240);
+}
+function selectFilter(key){
+  state.filterKey = key;
+  state.added = [];
+  refreshRecs();
+  render(false);
+  var sec = document.getElementById('recSection');
+  if(sec){
+    var top = sec.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo(0, Math.max(0, top));
+  }
+}
+function toggleBonus(){
+  state.bonus = state.bonus > 0 ? 0 : 10000;
+  refreshRecs();
+  var y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+function toggleAdd(id){
+  if(hasAdded(id)) removeItem(id); else addItem(id);
+  syncGauge(false);
+}
+function goBack(){
+  if(state.step === 'filter'){
+    state.step = 'bracket';
+    state.round = 2;
+    state.filterKey = null; state.recs = []; state.added = []; state.bonus = 0;
+    render(true);
+  } else if(state.step === 'result'){
+    state.step = 'filter';
+    render(true);
+  } else if(state.step === 'bracket'){
+    if(state.round === 0){ goStart(); }
+    else { state.round--; state.winners.pop(); render(true); }
+  }
+}
+function buildCopyText(){
+  var main = getItem(state.mainPick);
+  var f = FILTERS[main.type];
+  var opt = findOption(f, state.filterKey);
+  var g = gaugeData();
+  var lines = [];
+  lines.push('🛍️ SILLAGE(실라주) — ' + (state.budget / 10000) + '만원 예산 꽉 채우기');
+  lines.push('💄 메인 픽 · ' + main.brand + ' ' + main.name + ' — ' + fmt(main.price) + '원');
+  if(opt) lines.push(opt.emoji + ' 취향 · ' + opt.label);
+  var addedItems = state.added.filter(function(id){ return state.recs.some(function(r){ return r.id === id; }); }).map(getItem);
+  if(addedItems.length){
+    addedItems.forEach(function(a){ lines.push('✨ 담은 추천 · ' + a.brand + ' ' + a.name + ' — ' + fmt(a.price) + '원'); });
+  } else {
+    lines.push('✨ 담은 추천 · 아직 없음 (구경만)');
+  }
+  var gaugeLine = g.over > 0
+    ? (fmt(g.total) + '원 중 ' + fmt(g.spent) + '원 · 예산 ' + fmt(g.over) + '원 초과')
+    : (fmt(g.total) + '원 중 ' + fmt(g.spent) + '원 · ' + g.pct + '% 찰칵!');
+  lines.push('💰 ' + gaugeLine);
+  lines.push('🏷️ 오늘의 타입 · ' + typeLine(main, g));
+  lines.push('☕ 아메리카노 ' + (g.spent / COFFEE).toFixed(1) + '잔 값');
+  lines.push('');
+  lines.push('#SILLAGE #실라주 #뷰티예산꽉채우기');
+  return lines.join('\n');
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+}
+function copyResult(){
+  var text = buildCopyText();
+  var btn = document.getElementById('copyBtn');
+  function done(ok){
+    if(btn){
+      btn.textContent = ok ? '복사했어요 ✓' : '복사 실패 — 길게 눌러 복사해 주세요';
+      btn.classList.toggle('is-done', !!ok);
+    }
+    toast(ok ? '스레드에 붙여넣기 준비 완료!' : '복사할 수 없어요');
+    clearTimeout(state.copyTimer);
+    state.copyTimer = setTimeout(function(){
+      var b = document.getElementById('copyBtn');
+      if(b){ b.textContent = '스레드에 결과 복사'; b.classList.remove('is-done'); }
+    }, 2200);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+  } else {
+    done(legacyCopy(text));
+  }
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-action]') : null;
+  if(!el) return;
+  var act = el.getAttribute('data-action');
+  if(act === 'budget'){ state.budget = parseInt(el.getAttribute('data-budget'), 10); render(false); }
+  else if(act === 'start'){ startFlow(); }
+  else if(act === 'pick'){ pick(el.getAttribute('data-id')); }
+  else if(act === 'filter'){ selectFilter(el.getAttribute('data-key')); }
+  else if(act === 'bonus'){ toggleBonus(); }
+  else if(act === 'toggle-add'){ toggleAdd(el.getAttribute('data-id')); }
+  else if(act === 'to-result'){ if(state.filterKey){ state.step = 'result'; render(true); } }
+  else if(act === 'copy'){ copyResult(); }
+  else if(act === 'restart'){ state.step = 'start'; resetFlow(0); render(true); }
+  else if(act === 'back'){ goBack(); }
+});
+
+/* 테스트 · 디버그용 (화면에는 노출되지 않음) */
+window.__bb = {
+  state: state,
+  ITEMS: ITEMS,
+  FILTERS: FILTERS,
+  TIERS: TIERS,
+  buildCopyText: buildCopyText,
+  gaugeData: gaugeData,
+  pickRecs: pickRecs,
+  typeLine: typeLine
+};
+
+render(true);
+})();
+</script>
+</body>
+</html>
