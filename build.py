@@ -26,6 +26,9 @@ SITE_DESC = ("실라주(SILLAGE) — 뷰티·향수·스킨케어를 확인된 �
              "2026년 12월 올리브영 랭킹 TOP 5.")
 # 배포 도메인 확정 시 아래 한 줄만 교체 (sitemap.xml · canonical · og:url 에 반영)
 SITE_URL = "https://sillage-mag.vercel.app"
+# 검색엔진 소유확인용 메타 (Google Search Console · Naver Search Advisor)
+GOOGLE_SITE_VERIFICATION = "5RvsvsR64VHCj_TL8sM86ozY5esU7T32fuI7zP2XYZs"
+NAVER_SITE_VERIFICATION = "2885c4e2ec670c94d570bec1daf6ad9f86d9c3d1"
 ISSUE = "VOL.01 — DECEMBER 2026"
 DATE_HUMAN = "2026.12.24"
 DATE_ISO = "2026-12-24"
@@ -57,6 +60,8 @@ def head(title, desc, path, og_type="website", jsonld=None, depth=0):
 <meta name="description" content="{dd}">
 <meta name="author" content="{SITE_NAME} 편집부">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">
+<meta name="naver-site-verification" content="{NAVER_SITE_VERIFICATION}">
 <link rel="canonical" href="{cc}">
 <link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">
 <meta property="og:type" content="{og_type}">
