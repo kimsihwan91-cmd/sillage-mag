@@ -51,8 +51,8 @@ def head(title, desc, path, og_type="website", jsonld=None, depth=0):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151112" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
 <title>{ft}</title>
 <meta name="description" content="{dd}">
 <meta name="author" content="{SITE_NAME} 편집부">
@@ -74,21 +74,23 @@ def head(title, desc, path, og_type="website", jsonld=None, depth=0):
 """
 
 FOOTER_TMPL = """
-<footer class="footer wrap">
-  <div class="foot-brand">{name}<small>{sub}</small></div>
-  <div class="foot-links">
-    <a href="{prefix}index.html">홈</a>
-    <a href="{prefix}index.html#stories">이번 호</a>
-    <a href="{prefix}index.html#brands">브랜드 인덱스</a>
-    <a href="{prefix}index.html#curation">큐레이션</a>
-    <a href="{prefix}index.html#budget-app">예산 앱</a>
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="foot-brand">{name}<small>{sub}</small></div>
+    <div class="foot-links">
+      <a href="{prefix}index.html">홈</a>
+      <a href="{prefix}index.html#stories">이번 호</a>
+      <a href="{prefix}index.html#brands">브랜드 인덱스</a>
+      <a href="{prefix}index.html#curation">큐레이션</a>
+      <a href="{prefix}index.html#budget-app">나투</a>
+    </div>
+    <div class="disclosure" id="disclosure" data-disclosure="fair-trade">
+      <strong>공정거래위원회 대가성 안내</strong>
+      <p>본 사이트는 올리브영·지그재그·쿠팡 등 판매처의 제휴 마케팅 프로그램을 통해 일정 수수료를 받을 수 있습니다. 현재 제휴 링크 슬롯은 ‘등록 대기’ 상태이며, 링크가 활성화되면 각 글과 상품 카드 하단에 대가성 문구를 표기합니다.</p>
+      <p>가격·구성은 2026년 12월 24일 판매처 페이지 기준으로 확인했으며 판매처 사정에 따라 변동될 수 있습니다. 리뷰 요약과 브랜드 평가는 공개된 소비자 리뷰 및 공식 판매 페이지를 인용·요약한 편집부 작성 내용이며, 해당 브랜드와 협찬 관계가 없습니다.</p>
+    </div>
+    <p class="copyright">© 2026 {name} ({ko}) · oors</p>
   </div>
-  <div class="disclosure" id="disclosure" data-disclosure="fair-trade">
-    <strong>공정거래위원회 대가성 안내</strong>
-    <p>본 사이트는 올리브영·지그재그·쿠팡 등 판매처의 제휴 마케팅 프로그램을 통해 일정 수수료를 받을 수 있습니다. 현재 제휴 링크 슬롯은 ‘등록 대기’ 상태이며, 링크가 활성화되면 각 글과 상품 카드 하단에 대가성 문구를 표기합니다.</p>
-    <p>가격·구성은 2026년 12월 24일 판매처 페이지 기준으로 확인했으며 판매처 사정에 따라 변동될 수 있습니다. 리뷰 요약과 브랜드 평가는 공개된 소비자 리뷰 및 공식 판매 페이지를 인용·요약한 편집부 작성 내용이며, 해당 브랜드와 협찬 관계가 없습니다.</p>
-  </div>
-  <p class="copyright">© 2026 {name} ({ko}) · oors</p>
 </footer>
 <script src="{prefix}assets/app.js" defer></script>
 </body>
@@ -304,7 +306,7 @@ BRANDS = [
 
 CURATION = [
     {
-        "key": "rising", "emoji": "✨", "title": "요즘 뜨는 루키", "en": "Rising Pick", "open": True,
+        "key": "rising", "emoji": "✨", "title": "요즘 뜨는 루키", "en": "Rising Pick", "open": False,
         "intro": "12월 올리브영 판매랭킹 20위 안에 새로 올라온 루키 브랜드. 가격은 2026.12.24 오전 공식몰 판매랭킹(전체) 기준입니다.",
         "picks": [
             {"tags": "rising", "rank": "전체 16위", "rank_cls": "soft", "brand": "아누아 ANUA",
@@ -330,7 +332,7 @@ CURATION = [
         ],
     },
     {
-        "key": "smart", "emoji": "💎", "title": "가성비 숨은 보석", "en": "Smart Pick", "open": True,
+        "key": "smart", "emoji": "💎", "title": "가성비 숨은 보석", "en": "Smart Pick", "open": False,
         "intro": "판매랭킹 20위 안에 들면서 2만 원 이하로 떨어진 품목만 골랐습니다. 1만 원 아래도 셋.",
         "picks": [
             {"tags": "smart", "rank": "전체 4위", "rank_cls": "", "brand": "메디힐 MEDIHEAL",
@@ -356,7 +358,7 @@ CURATION = [
         ],
     },
     {
-        "key": "rank", "emoji": "🏆", "title": "올영 실시간 랭킹", "en": "Rank Pick", "open": True,
+        "key": "rank", "emoji": "🏆", "title": "올영 실시간 랭킹", "en": "Rank Pick", "open": False,
         "intro": "2026.12.24 오전 공식몰 판매랭킹(전체)에서 1만~3만 원대 뷰티 품목만 추려 전체 순위 상위 5개. 자세한 분석은 이번 호 3번 글에 있습니다.",
         "picks": [
             {"tags": "rank", "rank": "1위 · 전체 5위", "rank_cls": "", "brand": "에스트라 AESTURA",
@@ -414,13 +416,10 @@ def story_card(s):
     cls = "story-card is-featured filter-item" if s["featured"] else "story-card filter-item"
     return f"""<article class="{cls}" data-tags="{s['tags']}">
   <a class="story-link" href="articles/{s['slug']}">
-    <div class="story-art">{s['art']()}<span class="story-badge">{s['badge']}</span></div>
-    <div class="story-body">
-      <div class="chips">{chips}</div>
-      <h3 class="story-title">{s['title']}</h3>
-      <p class="story-excerpt">{s['excerpt']}</p>
-      <div class="story-meta"><span>{DATE_HUMAN}</span><span>읽는 시간 {s['mins']}</span><span class="arrow">읽기 →</span></div>
-    </div>
+    <div class="story-kicker"><span class="story-badge">{s['badge']}</span><span class="chips">{chips}</span></div>
+    <h3 class="story-title">{s['title']}</h3>
+    <p class="story-excerpt">{s['excerpt']}</p>
+    <div class="story-meta"><span>{DATE_HUMAN}</span><span>읽는 시간 {s['mins']}</span><span class="arrow">읽기 →</span></div>
   </a>
 </article>"""
 
@@ -480,7 +479,6 @@ def curation_group(c):
     opened = " open" if c["open"] else ""
     return f"""<details class="acc filter-group" data-cur="{c['key']}"{opened}>
   <summary>
-    <span class="mono gold" aria-hidden="true">{c['emoji']}</span>
     <span class="acc-title"><b>{c['title']}</b><small>{c['en']}</small></span>
     <span class="acc-count" data-group-count>{len(c['picks'])}</span>
     <span class="chev" aria-hidden="true">＋</span>
@@ -512,47 +510,37 @@ def build_index():
     }
     html_doc = head(title, desc, "index.html", jsonld=jsonld, depth=0)
     html_doc += f"""
-<header class="masthead wrap">
-  <div class="issue-bar">
-    <span>{ISSUE}</span>
-    <span class="ib-right">{SITE_SUB}</span>
+<header class="masthead">
+  <div class="masthead-in wrap">
+    <a class="logo" href="index.html" aria-label="{SITE_NAME} 홈">{SITE_NAME}</a>
+    <nav class="top-nav" aria-label="주요 섹션">
+      <a href="#stories">이번 호</a>
+      <a href="#brands">인덱스</a>
+      <a href="#budget-app">나투</a>
+    </nav>
   </div>
-  <div class="masthead-center">
-    <a class="logo" href="index.html" aria-label="{SITE_NAME} 홈">{SITE_NAME}<span class="logo-dot" aria-hidden="true"></span></a>
-    <p class="logo-sub">{SITE_SUB}</p>
-    <div class="logo-rule" aria-hidden="true"><i></i><b>{SITE_TAGLINE}</b><i></i></div>
-  </div>
-  <nav class="top-nav" aria-label="주요 섹션">
-    <a href="#stories">이번 호</a>
-    <a href="#brands">브랜드 인덱스</a>
-    <a href="#curation">큐레이션</a>
-    <a href="#budget-app">예산 앱</a>
-    <a href="#disclosure">대가성 안내</a>
-  </nav>
 </header>
 
 <main class="wrap">
   <section class="cover" aria-labelledby="cover-title">
-    <p class="eyebrow">ISSUE 01 · 2026 DECEMBER</p>
+    <p class="eyebrow">BEAUTY &amp; SCENT — ISSUE 01 · DEC 2026</p>
     <h1 class="cover-title" id="cover-title">향은 남고,<br><em>빛은 겹친다.</em></h1>
-    <p class="cover-lede">5만 원 이하 스몰 럭셔리부터 12월 올리브영 실시간 랭킹까지. 광고 문구 대신 확인된 가격과 실제 후기로만 골랐습니다.</p>
-    <div class="cover-meta"><span>전문 채널 1 · 뷰티 &amp; 향수</span><span>2026. 12. 24</span><span>첫 글 3편</span></div>
-    <div class="cover-art">{art_hero()}</div>
+    <p class="cover-lede">5만 원 이하 스몰 럭셔리부터 12월 올리브영 랭킹까지. 확인된 가격과 실제 후기로만 골랐습니다.</p>
+    <a class="cover-link" href="budget/index.html">나투 열기 → <span class="cover-link-sub">나에게 투자한다</span></a>
   </section>
 
   <section class="section" id="stories" aria-labelledby="stories-title">
     <header class="sec-head">
       <p class="eyebrow">THIS ISSUE</p>
       <h2 id="stories-title">이번 호의 세 가지 이야기</h2>
-      <p class="sec-sub">태그를 누르면 이번 호에 실린 해당 품목만 골라 볼 수 있습니다. 가격은 모두 2026년 12월 24일 확인값.</p>
     </header>
     <div class="pill-row" role="group" aria-label="태그 필터">
       <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
       <button class="pill" type="button" data-filter="steady" aria-pressed="false">스테디셀러</button>
       <button class="pill" type="button" data-filter="new" aria-pressed="false">신제품</button>
-      <button class="pill" type="button" data-filter="rising" aria-pressed="false">✨ 요즘 뜨는 루키</button>
-      <button class="pill" type="button" data-filter="smart" aria-pressed="false">💎 가성비 숨은 보석</button>
-      <button class="pill" type="button" data-filter="rank" aria-pressed="false">🏆 올영 랭킹</button>
+      <button class="pill" type="button" data-filter="rising" aria-pressed="false">요즘 뜨는 루키</button>
+      <button class="pill" type="button" data-filter="smart" aria-pressed="false">가성비 숨은 보석</button>
+      <button class="pill" type="button" data-filter="rank" aria-pressed="false">올영 랭킹</button>
     </div>
     <p class="filter-count" data-filter-count aria-live="polite">전체 {total}개</p>
     <div class="story-grid">
@@ -562,11 +550,10 @@ def build_index():
 
   <section class="section" id="brands" aria-labelledby="brands-title">
     <header class="sec-head">
-      <p class="eyebrow">BRAND INDEX</p>
+      <p class="eyebrow">THE INDEX</p>
       <h2 id="brands-title">브랜드 인덱스</h2>
-      <p class="sec-sub">큰 기업은 브랜드관으로 묶고 스테디셀러·신제품을 태그로 나눴습니다. 중소·인디 브랜드는 아래 큐레이션관에서 봅니다.</p>
+      <p class="sec-sub">대기업·명품 브랜드관 6곳. 이름을 누르면 확인된 가격과 이번 호 글이 펼쳐집니다.</p>
     </header>
-    <div class="group-label">대기업 · 명품 브랜드관 <small>6 BRANDS</small></div>
     <div class="accordion">
 {brands}
     </div>
@@ -575,28 +562,20 @@ def build_index():
   <section class="section" id="curation" data-filter-section aria-labelledby="curation-title">
     <header class="sec-head">
       <p class="eyebrow">CURATION</p>
-      <h2 id="curation-title">중소·인디 큐레이션관</h2>
-      <p class="sec-sub">이름 그대로, 지금 팔리는 순위로만 골랐습니다. 모든 가격은 2026.12.24 오전 올리브영 공식몰 판매랭킹 기준.</p>
+      <h2 id="curation-title">중소·인디 큐레이션</h2>
+      <p class="sec-sub">2026.12.24 오전 올리브영 공식몰 판매랭킹 기준. 지금 팔리는 순위로만 골랐습니다.</p>
     </header>
-    <div class="group-label">중소·인디 큐레이션 <small>3 CURATIONS</small></div>
     <div class="cur-grid">
 {curation}
     </div>
   </section>
 
-  <section class="section" id="budget-app" aria-labelledby="app-title">
-    <div class="app-slot">
-      <p class="eyebrow">BEAUTY BUDGET APP</p>
-      <h2 id="app-title">뷰티 예산 꽉 채우기</h2>
-      <p>3만·5만·7만 원 예산으로 뷰티·스몰 럭셔리·향수 쇼핑을 끝내는 토너먼트형 앱. {SITE_NAME}의 리뷰 카드가 이 앱의 추천 결과와 연결됩니다.</p>
-      <a class="slot-pill slot-pill-live" data-slot="beauty-budget-app" data-status="live" href="budget/index.html">예산 꽉 채우기 앱 열기 →</a>
-    </div>
-    <p class="aff-label">AFFILIATE SLOTS · 제휴 링크 슬롯</p>
-    <div class="aff-grid" aria-label="제휴 링크 슬롯">
-      <div class="aff-slot" data-affiliate-provider="oliveyoung" data-affiliate-status="pending"><b>올리브영</b><span>제휴 링크 슬롯<br>등록 대기</span></div>
-      <div class="aff-slot" data-affiliate-provider="zigzag" data-affiliate-status="pending"><b>지그재그</b><span>제휴 링크 슬롯<br>등록 대기</span></div>
-      <div class="aff-slot" data-affiliate-provider="coupang" data-affiliate-status="pending"><b>쿠팡</b><span>제휴 링크 슬롯<br>등록 대기</span></div>
-    </div>
+  <section class="section budget-band" id="budget-app" aria-labelledby="app-title">
+    <p class="eyebrow">NATU — 나에게 투자한다</p>
+    <h2 id="app-title">나투 <span class="app-name-en">NATU</span></h2>
+    <p class="app-desc">오늘의 나투, 예산 안에서 딱 맞게. 3만·5만·7만 원 예산으로 뷰티·스몰 럭셔리·향수 쇼핑을 끝내는 토너먼트형 앱. {SITE_NAME}의 리뷰 카드가 추천 결과와 연결됩니다.</p>
+    <a class="slot-link" data-slot="beauty-budget-app" data-status="live" href="budget/index.html">나투 열기 → <span class="slot-sub">나에게 투자한다</span></a>
+    <p class="aff-line">제휴 링크 슬롯 — <span class="aff-slot" data-affiliate-provider="oliveyoung" data-affiliate-status="pending">올리브영</span> · <span class="aff-slot" data-affiliate-provider="zigzag" data-affiliate-status="pending">지그재그</span> · <span class="aff-slot" data-affiliate-provider="coupang" data-affiliate-status="pending">쿠팡</span> <span class="aff-state">등록 대기</span></p>
   </section>
 </main>
 
@@ -614,10 +593,8 @@ def more_cards(current_slug):
     for s in STORIES:
         if s["slug"] == current_slug:
             continue
-        kind = "dior" if "dior" in s["slug"] else ("hand" if "hand" in s["slug"] else "rank")
         chip = s["chips"][0][1]
         out += f"""<a class="mini-card" href="{s['slug']}">
-  <div class="mini-art">{mini_art(kind)}</div>
   <div class="mini-body"><span class="chip chip-rose">{chip}</span><h3>{s['title']}</h3><small>{DATE_HUMAN} · {s['mins']}</small></div>
 </a>"""
     return out
@@ -654,15 +631,16 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
     }
     html_doc = head(meta_title, desc, "articles/" + slug, og_type="article", jsonld=jsonld, depth=depth)
     html_doc += f"""
-<header class="art-masthead wrap">
-  <div class="art-topbar">
+<header class="art-masthead">
+  <div class="art-topbar masthead-in wrap">
     <a class="back-link" href="../index.html"><i aria-hidden="true">←</i>{SITE_NAME}</a>
     <span class="art-issue">ISSUE 01 · 2026.12</span>
   </div>
-  <nav class="crumb" aria-label="현재 위치">{crumb_html}</nav>
 </header>
 
 <main class="wrap article">
+  <nav class="crumb" aria-label="현재 위치">{crumb_html}</nav>
+
   <header class="art-head-block">
     <div class="art-cat">{chips_html}</div>
     <h1 class="art-title">{title}</h1>
@@ -1089,10 +1067,9 @@ def build_robots():
 
 def build_favicon():
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            '<rect width="64" height="64" rx="16" fill="#231C1E"/>'
-            '<text x="31" y="45" font-family="Georgia,serif" font-size="38" font-weight="700" '
-            'text-anchor="middle" fill="#FCFAF8">S</text>'
-            '<circle cx="50" cy="15" r="5" fill="#C97A7E"/></svg>\n')
+            '<rect width="64" height="64" rx="2" fill="#111111"/>'
+            '<text x="32" y="45" font-family="Georgia,serif" font-size="38" font-weight="700" '
+            'text-anchor="middle" fill="#FFFFFF">S</text></svg>\n')
 
 
 # ==========================================================================

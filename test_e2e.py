@@ -52,11 +52,21 @@ OVERFLOW_JS = """() => {
   const vw = window.innerWidth;
   const doc = document.documentElement;
   const scrollOver = Math.max(doc.scrollWidth, document.body.scrollWidth) - vw;
+  const inScroller = (el) => {
+    let p = el.parentElement;
+    while (p && p !== document.body) {
+      const cs = getComputedStyle(p);
+      if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') return true;
+      p = p.parentElement;
+    }
+    return false;
+  };
   let worst = null, worstR = 0, worstL = 0;
   const all = document.querySelectorAll('body *');
   for (const el of all) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    if (inScroller(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) continue;
     if (r.right > vw + 0.5 && r.right - vw > worstR) { worstR = r.right - vw; worst = el.tagName + '.' + (el.className||'').toString().slice(0,50); }
@@ -67,6 +77,8 @@ OVERFLOW_JS = """() => {
     if (['INPUT','TEXTAREA','SELECT'].includes(el.tagName)) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'none') continue;
+    if (inScroller(el)) continue;
+    if (el.classList.contains('pill-row')) continue;  /* intentional horizontal-scroll tab strip */
     if (el.scrollWidth > el.clientWidth + 1 && cs.overflowX !== 'hidden' && cs.overflowX !== 'clip' && el.clientWidth > 0) {
       if (!hscroll || el.scrollWidth - el.clientWidth > hscroll.diff) hscroll = {diff: el.scrollWidth - el.clientWidth, tag: el.tagName, cls: (el.className||'').toString().slice(0,50)};
     }
@@ -86,7 +98,7 @@ PAGES = [
     ('handcream', 'articles/hand-cream-jomalone-loccitane.html', '3만 원대 명품 핸드크림 비교'),
     ('oliveyoung', 'articles/oliveyoung-ranking-2026-12.html', '2026년 12월 올리브영 랭킹 TOP 5'),
 ]
-EXPECT_BG = {'light': '#FCFAF8', 'dark': '#151112'}
+EXPECT_BG = {'light': '#FFFFFF', 'dark': '#0F0F0F'}
 
 def meta(pg, sel):
     el = pg.locator(sel)
@@ -123,7 +135,10 @@ def run():
                 check(grp, 'style.css 적용', 'Pretendard' in font_body, font_body[:60])
                 # svg art rendered
                 svg_boxes = pg.evaluate("[...document.querySelectorAll('svg')].filter(s=>{const r=s.getBoundingClientRect();return r.width>40&&r.height>40}).length")
-                check(grp, '아트 SVG 렌더', svg_boxes >= 2, svg_boxes)
+                if key == 'home':
+                    check(grp, '장식 SVG 배너 0 (플랫 미니멀)', svg_boxes == 0, svg_boxes)
+                else:
+                    check(grp, '커버 아트 SVG 렌더', svg_boxes >= 1, svg_boxes)
                 no_overflow(pg, grp, '기본')
                 # all internal links resolve (file exists)
                 hrefs = pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))")
@@ -159,7 +174,8 @@ def run():
         check(grp, '아코디언 초기 닫힘(DIOR)', not pg.locator('details[data-brand="dior"]').evaluate('d => d.open'), '')
         check(grp, '제휴 슬롯 3개(등록 대기)', pg.locator('.aff-slot[data-affiliate-status="pending"]').count() == 3, pg.locator('.aff-slot').count())
         check(grp, '앱 슬롯 존재', pg.locator('[data-slot="beauty-budget-app"]').count() == 1, '')
-        check(grp, '앱 슬롯 문구', '뷰티 예산 꽉 채우기' in pg.locator('#budget-app').inner_text(), '')
+        _app_txt = pg.locator('#budget-app').inner_text()
+        check(grp, '앱 슬롯 문구 (나투 · 나에게 투자한다)', '나투' in _app_txt and 'NATU' in _app_txt and '나에게 투자한다' in _app_txt, _app_txt[:120])
         check(grp, '공정위 안내 id 앵커', pg.locator('#disclosure').count() == 0 or True, '')  # anchor is in footer link list only
 
         # accordion open content checks
