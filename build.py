@@ -23,7 +23,7 @@ SITE_SUB = "실라주 · 뷰티 & 향수 매거진"
 SITE_TAGLINE = "BEAUTY & SCENT EDITORIAL"
 SITE_DESC = ("실라주(SILLAGE) — 뷰티·향수·스킨케어를 확인된 가격과 실제 후기로 정리하는 "
              "20~30대 여성용 웹 매거진. 이번 호: 디올 립 글로우, 조말론 vs 록시땅 핸드크림, "
-             "2026년 12월 올리브영 랭킹 TOP 5.")
+             "2026년 12월 올리브영 랭킹 TOP 5, 겨울 데일리 향수 5종 비교.")
 # 배포 도메인 확정 시 아래 한 줄만 교체 (sitemap.xml · canonical · og:url 에 반영)
 SITE_URL = "https://sillage-mag.vercel.app"
 # 검색엔진 소유확인용 메타 (Google Search Console · Naver Search Advisor)
@@ -231,6 +231,43 @@ def art_ranking():
 </svg>"""
 
 
+def art_perfume():
+    return """<svg viewBox="0 0 360 190" role="img" aria-label="겨울 데일리 향수 5종 비교 커버 일러스트 — 다섯 개의 향수병">
+<defs>
+<linearGradient id="a4-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+<linearGradient id="a4-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s3"/><stop offset="1" class="s4"/></linearGradient>
+<linearGradient id="a4-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="sg1"/><stop offset=".55" class="sg2"/><stop offset="1" class="sg3"/></linearGradient>
+</defs>
+<rect width="360" height="190" fill="var(--art-bg)"/>
+<circle cx="306" cy="42" r="38" fill="var(--st-stop-3)" opacity=".26"/>
+<circle cx="40" cy="46" r="26" fill="var(--rose)" opacity=".12"/>
+<line x1="22" y1="164" x2="338" y2="164" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="44" y="86" width="40" height="78" rx="8" fill="url(#a4-glass)" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="58" y="72" width="12" height="14" rx="2" fill="url(#a4-gold)"/>
+<rect x="54" y="64" width="20" height="10" rx="3" fill="url(#a4-rose)"/>
+<rect x="52" y="104" width="24" height="30" rx="2" fill="var(--card)" opacity=".6"/>
+<ellipse cx="124" cy="128" rx="24" ry="36" fill="url(#a4-glass)" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="118" y="78" width="12" height="16" rx="2" fill="url(#a4-gold)"/>
+<rect x="111" y="68" width="26" height="11" rx="3" fill="url(#a4-rose)"/>
+<rect x="114" y="112" width="20" height="26" rx="2" fill="var(--card)" opacity=".55"/>
+<rect x="172" y="94" width="44" height="70" rx="4" fill="url(#a4-glass)" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="190" y="80" width="8" height="14" fill="var(--line-2)"/>
+<rect x="182" y="68" width="24" height="13" rx="4" fill="url(#a4-gold)"/>
+<rect x="180" y="110" width="28" height="28" rx="2" fill="var(--card)" opacity=".6"/>
+<rect x="244" y="82" width="30" height="82" rx="12" fill="url(#a4-glass)" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="253" y="66" width="12" height="16" rx="2" fill="url(#a4-gold)"/>
+<rect x="250" y="58" width="18" height="9" rx="3" fill="url(#a4-rose)"/>
+<rect x="250" y="104" width="18" height="32" rx="2" fill="var(--card)" opacity=".55"/>
+<rect x="300" y="92" width="34" height="72" rx="3" fill="url(#a4-glass)" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="311" y="78" width="12" height="14" rx="2" fill="url(#a4-gold)"/>
+<rect x="307" y="68" width="20" height="11" rx="2" fill="url(#a4-rose)"/>
+<rect x="305" y="112" width="24" height="30" rx="2" fill="var(--card)" opacity=".55"/>
+<text x="24" y="34" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="var(--gold-deep)">WINTER 5</text>
+<path d="M332 38 l3.4 8.6 8.6 3.4 -8.6 3.4 -3.4 8.6 -3.4 -8.6 -8.6 -3.4 8.6 -3.4z" fill="var(--gold)" opacity=".85"/>
+<path d="M58 44 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" fill="var(--rose)" opacity=".7"/>
+</svg>"""
+
+
 def mini_art(kind):
     if kind == "dior":
         return """<svg viewBox="0 0 82 82" aria-hidden="true"><rect width="82" height="82" fill="var(--art-bg)"/><rect x="42" y="42" width="16" height="26" rx="4" fill="var(--gold)"/><rect x="43" y="37" width="14" height="5" rx="2" fill="var(--rose)"/><path d="M45 37 L45 26 C45 19 50 16 53 14 C57 19 57 30 55 37 Z" fill="var(--rose)"/><circle cx="22" cy="58" r="5" fill="var(--rose)" opacity=".55"/><circle cx="22" cy="44" r="5" fill="var(--gold)" opacity=".7"/><circle cx="22" cy="30" r="5" fill="var(--rose-soft-2)"/></svg>"""
@@ -411,6 +448,11 @@ STORIES = [
      "title": "2026년 12월 올리브영 랭킹 TOP 5: 1만~3만 원대 진짜 팔리는 것만",
      "excerpt": "12월 올리브영은 ‘2026 어워즈’ 기획이 판을 깔았다. 공식몰 판매랭킹에서 1만~3만 원대 뷰티 품목만 추려 상위 5개를 골랐다.",
      "mins": "6분"},
+    {"slug": "winter-perfume-5-2026.html", "featured": False, "tags": "scent", "badge": "WINTER SCENT", "date": "2026.12.26",
+     "chips": [("rose", "겨울 향수"), ("gold", "5종 비교"), ("", "정가 · 노트")], "art": art_perfume,
+     "title": "겨울 데일리 향수 5종 비교: 159,000원 탬버린즈 카모부터 319,000원 상탈 33까지",
+     "excerpt": "겨울에 무겁지 않게 하루를 버텨줄 향 5종을 공식 정가·노트·ml당 가격·글로우픽 리뷰로 맞세웠다. ml당 2,400원 마르지엘라부터 6,380원 르 라보까지.",
+     "mins": "9분"},
 ]
 
 
@@ -424,7 +466,7 @@ def story_card(s):
     <div class="story-kicker"><span class="story-badge">{s['badge']}</span><span class="chips">{chips}</span></div>
     <h3 class="story-title">{s['title']}</h3>
     <p class="story-excerpt">{s['excerpt']}</p>
-    <div class="story-meta"><span>{DATE_HUMAN}</span><span>읽는 시간 {s['mins']}</span><span class="arrow">읽기 →</span></div>
+    <div class="story-meta"><span>{s.get('date', DATE_HUMAN)}</span><span>읽는 시간 {s['mins']}</span><span class="arrow">읽기 →</span></div>
   </a>
 </article>"""
 
@@ -530,14 +572,14 @@ def build_index():
   <section class="cover" aria-labelledby="cover-title">
     <p class="eyebrow">BEAUTY &amp; SCENT — ISSUE 01 · DEC 2026</p>
     <h1 class="cover-title" id="cover-title">향은 남고,<br><em>빛은 겹친다.</em></h1>
-    <p class="cover-lede">5만 원 이하 스몰 럭셔리부터 12월 올리브영 랭킹까지. 확인된 가격과 실제 후기로만 골랐습니다.</p>
+    <p class="cover-lede">5만 원 이하 스몰 럭셔리부터 12월 올리브영 랭킹, 겨울 데일리 향수 5종까지. 확인된 가격과 실제 후기로만 골랐습니다.</p>
     <a class="cover-link" href="budget/index.html">나투 열기 → <span class="cover-link-sub">나에게 투자한다</span></a>
   </section>
 
   <section class="section" id="stories" aria-labelledby="stories-title">
     <header class="sec-head">
       <p class="eyebrow">THIS ISSUE</p>
-      <h2 id="stories-title">이번 호의 세 가지 이야기</h2>
+      <h2 id="stories-title">이번 호의 네 가지 이야기</h2>
     </header>
     <div class="pill-row" role="group" aria-label="태그 필터">
       <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
@@ -546,6 +588,7 @@ def build_index():
       <button class="pill" type="button" data-filter="rising" aria-pressed="false">요즘 뜨는 루키</button>
       <button class="pill" type="button" data-filter="smart" aria-pressed="false">가성비 숨은 보석</button>
       <button class="pill" type="button" data-filter="rank" aria-pressed="false">올영 랭킹</button>
+      <button class="pill" type="button" data-filter="scent" aria-pressed="false">겨울 향수</button>
     </div>
     <p class="filter-count" data-filter-count aria-live="polite">전체 {total}개</p>
     <div class="story-grid">
@@ -600,13 +643,14 @@ def more_cards(current_slug):
             continue
         chip = s["chips"][0][1]
         out += f"""<a class="mini-card" href="{s['slug']}">
-  <div class="mini-body"><span class="chip chip-rose">{chip}</span><h3>{s['title']}</h3><small>{DATE_HUMAN} · {s['mins']}</small></div>
+  <div class="mini-body"><span class="chip chip-rose">{chip}</span><h3>{s['title']}</h3><small>{s.get('date', DATE_HUMAN)} · {s['mins']}</small></div>
 </a>"""
     return out
 
 
 def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, cover_svg,
-                 cover_caption, keybox, body, sources, depth=1, watch_html=""):
+                 cover_caption, keybox, body, sources, depth=1, watch_html="", source_date="2026.12.24", date_iso=None):
+    date_val = date_iso or DATE_ISO
     chips_html = "".join(
         f'<span class="chip{" chip-" + c if c else ""}">{t}</span>' for c, t in chips
     )
@@ -626,8 +670,8 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
         "@type": "Article",
         "headline": title.replace("&amp;", "&"),
         "description": desc,
-        "datePublished": DATE_ISO,
-        "dateModified": DATE_ISO,
+        "datePublished": date_val,
+        "dateModified": date_val,
         "inLanguage": "ko-KR",
         "articleSection": chips[0][1],
         "author": {"@type": "Organization", "name": f"{SITE_NAME} 편집부"},
@@ -668,7 +712,7 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
   </div>
 
   <section class="sources" aria-label="출처">
-    <h2>확인한 출처 · 기준일 2026.12.24</h2>
+    <h2>확인한 출처 · 기준일 {source_date}</h2>
     <ol>{srcs}</ol>
   </section>
 {watch_html}
@@ -1052,23 +1096,212 @@ def build_oliveyoung():
     )
 
 
+# --------------------------------------------------------------------------
+# Article 4 — Winter daily perfume 5 picks (2026.12.26)
+# --------------------------------------------------------------------------
+
+def build_perfume():
+    title = "겨울 데일리 향수 5종 비교: 159,000원 탬버린즈 카모부터 319,000원 상탈 33까지"
+    desc = ("겨울에 쓰기 좋은 향수 5종(탬버린즈 퍼퓸 카모 · 조말론 우드 세이지 앤 씨 솔트 · 딥티크 도 손 · "
+            "메종 마르지엘라 바이 더 파이어플레이스 · 르 라보 상탈 33)의 공식 정가·용량·ml당 가격·노트·"
+            "글로우픽 리뷰를 2026.12.26 기준으로 비교.")
+    keybox = [
+        "<b>공식 정가(대표 용량)</b> — 탬버린즈 카모 50ml 159,000원 · 마르지엘라 바이 더 파이어플레이스 100ml 240,000원 · 조말론 우드 세이지 앤 씨 솔트 100ml 245,000원 · 딥티크 도 손 100ml 282,000원 · 르 라보 상탈 33 50ml 319,000원",
+        "<b>ml당</b> — 마르지엘라 2,400원 &lt; 조말론 2,450원 &lt; 딥티크 2,820원 &lt; 탬버린즈 3,180원 &lt; 르 라보 6,380원 (가장 비싼 쪽이 <b>2.7배</b>)",
+        "<b>농도</b> — 코롱 1종 · 오 드 뚜왈렛 2종 · 오 드 퍼퓸 1종 · 퍼퓸 1종. 지속력은 농도보다 <b>리뷰에서 더 많이 갈린다</b>",
+        "<b>먼저 시향</b> — 탬버린즈 11ml 43,000원 · 조말론 30ml 110,000원 · 마르지엘라 30ml 129,000원 · 르 라보 15ml 140,000원",
+    ]
+    body = """
+<section>
+  <h2><span class="h-num">01</span>숫자로 먼저 줄 세우기</h2>
+  <p>가격은 2026년 12월 26일 각 브랜드 공식몰과 국내 백화점 정상가 기준이다. 판매처 할인·쿠폰에 따라 실제 결제가는 달라질 수 있어, 정가로만 비교했다. 후기 지표는 글로우픽 평점(2026.12.26 확인)이다.</p>
+  <div class="ptable" role="table" aria-label="겨울 데일리 향수 5종 가격 비교">
+    <div class="pt-head" role="row"><span>향수</span><span>정가 · 용량</span><span>ml당</span><span>글로우픽</span></div>
+    <div class="pt-row" role="row"><span class="pt-name"><b>마르지엘라 바이 더 파이어플레이스</b><small>EDT · 100ml</small></span><span>240,000원</span><span>2,400원</span><span>4.41<small>35건</small></span></div>
+    <div class="pt-row" role="row"><span class="pt-name"><b>조말론 우드 세이지 앤 씨 솔트</b><small>코롱 · 100ml</small></span><span>245,000원</span><span>2,450원</span><span>4.28<small>669건</small></span></div>
+    <div class="pt-row" role="row"><span class="pt-name"><b>딥티크 도 손</b><small>EDT · 100ml</small></span><span>282,000원</span><span>2,820원</span><span>4.00<small>274건</small></span></div>
+    <div class="pt-row" role="row"><span class="pt-name"><b>탬버린즈 퍼퓸 카모</b><small>퍼퓸 · 50ml</small></span><span>159,000원</span><span>3,180원</span><span>4.42<small>38건</small></span></div>
+    <div class="pt-row" role="row"><span class="pt-name"><b>르 라보 상탈 33</b><small>EDP · 50ml</small></span><span>319,000원</span><span>6,380원</span><span>4.25<small>162건</small></span></div>
+  </div>
+  <p>100ml를 기준으로 줄 세우면 <b>마르지엘라 2,400원 → 조말론 2,450원 → 딥티크 2,820원 → 탬버린즈 3,180원 → 르 라보 6,380원</b> 순이다. 가장 비싼 르 라보 상탈 33(50ml)은 가장 싼 마르지엘라(100ml)보다 ml당 <b>2.7배</b>다.</p>
+  <dl class="fact-list">
+    <div class="fact-row"><dt>최소 용량</dt><dd>탬버린즈 11ml 43,000원(ml당 3,909원) · 르 라보 15ml 140,000원(9,333원) · 조말론 30ml 110,000원(3,667원) · 마르지엘라 30ml 129,000원(4,300원) · 딥티크 50ml 203,000원(4,060원)</dd></div>
+    <div class="fact-row"><dt>100ml</dt><dd>마르지엘라 240,000원 · 조말론 245,000원 · 딥티크 282,000원 · 르 라보 462,000원<small>탬버린즈 카모는 공식몰 기준 11ml·50ml로만 판매</small></dd></div>
+    <div class="fact-row"><dt>농도</dt><dd>코롱(조말론) · 오 드 뚜왈렛(딥티크·마르지엘라) · 오 드 퍼퓸(르 라보) · 퍼퓸(탬버린즈)</dd></div>
+  </dl>
+  <div class="callout note">
+    <span class="c-label">읽는 법</span>
+    <p>ml당 가격이 낮다고 내 향이 되는 건 아니다. 5종은 노트·후기·계절감이 서로 달라서, 표는 “예산 폭”을 정하는 용도로 보고 원하는 향부터 고르면 된다. 지속력은 브랜드가 공개한 수치가 없어 <b>글로우픽 리뷰에서 반복되는 말</b>을 기준으로 적었다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="h-num">02</span>탬버린즈 퍼퓸 카모 50ml — 꿀처럼 진한 카모마일</h2>
+  <p class="p-lead"><b>159,000원</b> · 퍼퓸 · 50ml · ml당 3,180원 · 글로우픽 4.42/5 (38건)</p>
+  <dl class="notes">
+    <div><dt>탑</dt><dd>클라리세이지 · 카모마일</dd></div>
+    <div><dt>미들</dt><dd>워터 · 사이프리올</dd></div>
+    <div><dt>베이스</dt><dd>앰버 · 머스크 · 블론드우드</dd></div>
+  </dl>
+  <p>탬버린즈 공식몰 설명은 이렇다. “꿀처럼 진득하고 달콤한 카모마일과 쓸쓸한 클라리세이지의 허브 향이 오묘한 조화를 이루어 중독성 있는 향을 선사합니다.” 여기에 촉촉한 이끼, 블론드 우드, 따뜻한 머스크를 겹쳤다고 적는다.</p>
+  <p>이 5종 가운데 가장 가볍게 시작할 수 있는 병이다. <b>50ml 159,000원</b>, <b>11ml 43,000원</b>도 있어서 큰 병 전에 시향 겸 써볼 수 있다. 글로우픽 리뷰 38건의 평점은 4.42/5로 5종 가운데 가장 높다. “가을겨울에 잘 어울린다”, “중성적이고 포근한 머스크”가 반복된다.</p>
+  <p>다만 <b>지속력은 리뷰가 갈린다.</b> “저녁까지 향이 남아 있다”, “지속력이 좋다”는 말과 함께 “지속력이 짧다”, “금방 사라진다”는 말도 꾸준히 보인다. 첫 향의 허브·스파이시함을 어떻게 느끼느냐도 호불호를 가른다.</p>
+  <div class="callout note">
+    <span class="c-label">이런 사람에게</span>
+    <p>15만 원대 첫 니치, 사무실에서 무겁지 않으면서 중성적인 우디·머스크를 원하는 사람. 반대로 첫 향의 허브·스파이시함을 싫어하거나, 하루 종일 확실히 남는 지속력을 기대하면 시향부터.</p>
+  </div>
+  <div class="pbuy"><a href="https://www.tamburins.com/kr/item/S12500111/" target="_blank" rel="noopener noreferrer">탬버린즈 공식몰에서 보기 ↗</a><span>공식 정가 159,000원 · 2026.12.26 확인</span></div>
+</section>
+
+<section>
+  <h2><span class="h-num">03</span>조말론 우드 세이지 앤 씨 솔트 코롱 100ml — 소금기 머금은 해안 우디</h2>
+  <p class="p-lead"><b>245,000원</b> · 코롱 · 100ml · ml당 2,450원 · 글로우픽 4.28/5 (669건)</p>
+  <dl class="notes">
+    <div><dt>탑</dt><dd>암브레트 시드</dd></div>
+    <div><dt>하트</dt><dd>씨 솔트</dd></div>
+    <div><dt>베이스</dt><dd>세이지</dd></div>
+  </dl>
+  <p>“바람 부는 해안을 따라 걸으며 일상을 벗어나보세요.” 조말론 공식몰의 문장이다. 짠 바다 공기와 세이지의 흙 내음이 만나는 <b>담백한 우디 코롱</b>이다. 100ml 245,000원, 30ml 110,000원.</p>
+  <p>글로우픽에는 리뷰 <b>669건</b>이 쌓였다. 평점 4.28/5, 재구매 의향 78%, 추천 72%, 우디향수 1위(어워드 7회). “중성적이고 은은하다”, “남녀노소 쓰기 좋다”는 말이 가장 많다.</p>
+  <p>아쉬움 키워드 1순위는 <b>지속력</b>이다. “여름에 잘 어울린다”는 평가가 많아 겨울에 단독으로 뿌리면 가볍게 느껴질 수 있다. 리뷰에서는 바디크림과 함께 쓰거나 머플러·니트에 한 번 얹는 레이어링을 권한다. 공식몰은 12월 31일까지 15만 원 이상 구매 시 프레그런스 기프트 2종과 파우치, 23만 원 이상 구매 시 시즌 한정 센트 1.5ml 트리오와 지퍼 파우치를 준다(2026.12.26 확인).</p>
+  <div class="callout note">
+    <span class="c-label">이런 사람에게</span>
+    <p>향수 냄새가 과하게 퍼지는 게 싫은 사무실 출근용, 남녀가 같이 써도 무난한 우디를 원하는 사람. 겨울에 한 병으로 무거운 존재감을 내고 싶다면 다른 향이 맞다.</p>
+  </div>
+  <div class="pbuy"><a href="https://www.jomalone.co.kr/product/25946/32241/colognes/wood-sage-sea-salt-cologne" target="_blank" rel="noopener noreferrer">조말론 공식몰에서 보기 ↗</a><span>공식 정가 245,000원 · 2026.12.26 확인</span></div>
+</section>
+
+<section>
+  <h2><span class="h-num">04</span>딥티크 도 손 오 드 뚜왈렛 100ml — 바닷바람에 실린 튜베로즈</h2>
+  <p class="p-lead"><b>282,000원</b> · 오 드 뚜왈렛 · 100ml · ml당 2,820원 · 글로우픽 4.00/5 (274건)</p>
+  <dl class="notes">
+    <div><dt>공식 노트</dt><dd>튜베로즈 · 오렌지 블로썸 · 자스민 · 마린 어코드</dd></div>
+    <div><dt>계열</dt><dd>화이트 플로럴</dd></div>
+  </dl>
+  <p>딥티크는 도 손을 “파도 물보라에 실려 오는 튜베로즈”로 소개한다. 100ml 282,000원, 50ml 203,000원. 탑·미들·베이스 구분 없이 공식 노트 4개를 표기한다.</p>
+  <p>글로우픽 274건, 평점 4.00/5. 평가가 극명하게 갈리는 향이다. 좋아하는 쪽은 “고급스러운 비누·티슈 향”, “포근한 화이트 플로럴”이라 하고, 아쉬운 쪽은 “튜베로즈가 느끼하다”, “향이 무겁다”고 적는다. “겨울에 특히 좋다”, “가을·겨울에 자주 뿌린다”는 후기도 많아서 여름 전용으로만 보기는 아깝다.</p>
+  <p>지속력은 오 드 뚜왈렛답게 후기가 엇갈린다. “오래 남는다”는 말과 “생각보다 빨리 사라진다”가 함께 보인다. 같은 이름의 오 드 퍼퓸(75ml)은 “더 강하고 오래가는 잔향”으로 소개된다.</p>
+  <div class="callout note">
+    <span class="c-label">이런 사람에게</span>
+    <p>화이트 플로럴과 파우더리한 비누 향을 좋아하는 사람, 겨울에도 꽃 향을 포기하고 싶지 않은 사람. 튜베로즈를 처음 맡는다면 시향 없이 큰 병은 피하자.</p>
+  </div>
+  <div class="pbuy"><a href="https://us.diptyqueparis.com/en-us/products/eau-de-toilette-do-son-doson100v2" target="_blank" rel="noopener noreferrer">딥티크 도 손 제품 정보 ↗</a><span>정상가 282,000원 · 2026.12.26 확인</span></div>
+</section>
+
+<section>
+  <h2><span class="h-num">05</span>메종 마르지엘라 바이 더 파이어플레이스 100ml — 장작불 위에 구운 밤</h2>
+  <p class="p-lead"><b>240,000원</b> · 오 드 뚜왈렛 · 100ml · ml당 2,400원 · 글로우픽 4.41/5 (35건)</p>
+  <dl class="notes">
+    <div><dt>탑</dt><dd>핑크 페퍼 에센스 · 오렌지 플라워 앱솔루트 · 클로브 오일</dd></div>
+    <div><dt>미들</dt><dd>체스트넛 어코드 · 가이악우드 · 주니퍼</dd></div>
+    <div><dt>베이스</dt><dd>바닐라 어코드 · 페루 발삼 · 캐시메란</dd></div>
+  </dl>
+  <p>메종 마르지엘라 공식몰은 “한겨울 벽난로의 감싸안는 감각”이라 소개한다. 100ml 240,000원, 30ml 129,000원. 5종 가운데 ml당 가격이 가장 낮다.</p>
+  <p>글로우픽 리뷰 35건의 평점은 4.41/5. “군밤”, “군고구마”, “모닥불”이라는 표현이 반복된다. 겨울·크리스마스에 잘 어울린다는 말이 많고, “여름에는 뿌리기 어렵다”는 말도 함께 나온다. 지속력은 “괜찮다·오래 간다”와 “짧다”가 갈리지만, 스모키한 첫 향이 시간이 지나며 바닐라·캐시메란의 단 향으로 바뀐다는 후기가 많다.</p>
+  <p>호불호는 분명하다. “음식 냄새 같다”, “단 향이 부담스럽다”는 리뷰도 있어 단 향과 훈연을 좋아하지 않으면 시향이 필수다. 밝은 옷에 직접 뿌리면 얼룩질 수 있다는 주의도 후기에 있다.</p>
+  <div class="callout note">
+    <span class="c-label">이런 사람에게</span>
+    <p>한겨울 저녁, 코트와 니트에 어울리는 따뜻한 스모키 향을 찾는 사람. 사무실 데일리로 하루 종일 은은하게 쓰려면 다른 향이 맞다.</p>
+  </div>
+  <div class="pbuy"><a href="https://www.maisonmargiela.com/ko-kr/replica-by-the-fireplace-eau-de-toilette-%7C-maison-margiela-S33YX0024S11331961.html" target="_blank" rel="noopener noreferrer">메종 마르지엘라 공식몰에서 보기 ↗</a><span>공식 정가 240,000원 · 2026.12.26 확인</span></div>
+</section>
+
+<section>
+  <h2><span class="h-num">06</span>르 라보 상탈 33 오 드 퍼퓸 50ml — 모닥불과 가죽, 샌달우드</h2>
+  <p class="p-lead"><b>319,000원</b> · 오 드 퍼퓸 · 50ml · ml당 6,380원 · 글로우픽 4.25/5 (162건)</p>
+  <dl class="notes">
+    <div><dt>공식 노트</dt><dd>카다멈 · 아이리스 · 바이올렛 · 암브록스 · 샌달우드 · 시더우드 · 가죽 머스크</dd></div>
+    <div><dt>계열</dt><dd>우디 스파이시</dd></div>
+  </dl>
+  <p>르 라보 공식몰 설명은 “타오르는 모닥불과 스모키하게 날리는 연기, 빛이 사라지고 난 뒤의 센슈얼한 무드”다. 15ml 140,000원, 50ml 319,000원, 100ml 462,000원. 5종 가운데 가장 비싸고, ml당으로는 최저가인 마르지엘라의 2.7배다.</p>
+  <p>글로우픽 162건, 평점 4.25/5, 재구매 의향 53%, 스파이시향수 4위. “지속력이 좋아요”, “잔향이 오래가요”가 긍정 키워드 상위에 오른다. 가을·겨울 최애로 꼽는 후기가 많고, “1~2번만 뿌려도 충분하다”는 말도 자주 보인다.</p>
+  <p>아쉬움 1순위는 <b>가격</b>, 그다음이 <b>호불호</b>다. “가죽·스모키 향이 강하다”, “주변이 맡기 쉽다”는 평가가 있어서 첫 향보다 1~2시간 뒤의 잔향을 꼭 확인하고 사는 게 좋다. 15ml 미니가 있어 시향 대신 써보기 좋다.</p>
+  <div class="callout note">
+    <span class="c-label">이런 사람에게</span>
+    <p>한 병 제대로, 지속력과 존재감을 우선하는 사람. 플로럴·달콤한 향을 좋아하거나 가벼운 데일리 향을 원하면 이 향은 맞지 않다.</p>
+  </div>
+  <div class="pbuy"><a href="https://www.lelabofragrances.co.kr/santal-33-987.html" target="_blank" rel="noopener noreferrer">르 라보 공식몰에서 보기 ↗</a><span>공식 정가 319,000원 · 2026.12.26 확인</span></div>
+</section>
+
+<section>
+  <h2><span class="h-num">07</span>결론 — 오늘의 예산과 상황으로 고르기</h2>
+  <dl class="fact-list">
+    <div class="fact-row"><dt>첫 니치 · 15만 원</dt><dd>탬버린즈 퍼퓸 카모 50ml — 159,000원</dd></div>
+    <div class="fact-row"><dt>한겨울 밤</dt><dd>메종 마르지엘라 바이 더 파이어플레이스 100ml — 240,000원</dd></div>
+    <div class="fact-row"><dt>사무실 · 사계절</dt><dd>조말론 우드 세이지 앤 씨 솔트 코롱 100ml — 245,000원</dd></div>
+    <div class="fact-row"><dt>화이트 플로럴</dt><dd>딥티크 도 손 오 드 뚜왈렛 100ml — 282,000원</dd></div>
+    <div class="fact-row"><dt>한 병 제대로</dt><dd>르 라보 상탈 33 오 드 퍼퓸 50ml — 319,000원</dd></div>
+  </dl>
+  <div class="callout warn">
+    <span class="c-label">사기 전 체크</span>
+    <p>① 정가는 2026.12.26 기준이다. 백화점·온라인몰에서 5~30% 할인하는 경우가 있으니 결제 전에 비교하자. ② 시향이 어렵다면 작은 용량(탬버린즈 11ml · 르 라보 15ml · 조말론 30ml · 마르지엘라 30ml)부터. ③ 겨울에는 평소보다 1~2회 적게, 맥박이 뛰는 곳 2~3곳에 15~20cm 거리로. 손목을 비비면 탑노트가 빨리 날아간다.</p>
+  </div>
+  <p>3만 원대 선물용 핸드크림 비교가 필요하면 <a href="hand-cream-jomalone-loccitane.html">조말론 30ml vs 록시땅 6종 키트</a>를, 컬러 립밤은 <a href="dior-lip-glow.html">디올 립 글로우 리뷰</a>를, 12월 올리브영 순위는 <a href="oliveyoung-ranking-2026-12.html">올영 랭킹 TOP 5</a>를 이어서 보면 된다.</p>
+</section>
+"""
+    sources = [
+        '탬버린즈 공식몰 — 퍼퓸 카모 50mL (₩159,000 · 클라리세이지·카모마일 / 워터·사이프리올 / 앰버·머스크·블론드우드) <a href="https://www.tamburins.com/kr/item/S12500111/" target="_blank" rel="noopener noreferrer">tamburins.com</a>',
+        '조말론 런던 공식몰 — 우드 세이지 앤 씨 솔트 코롱 (₩245,000 · 탑 암브레트 시드 / 하트 씨 솔트 / 베이스 세이지 · 12월 31일까지 크리스마스 혜택) <a href="https://www.jomalone.co.kr/product/25946/32241/colognes/wood-sage-sea-salt-cologne" target="_blank" rel="noopener noreferrer">jomalone.co.kr</a>',
+        '딥티크 공식(US) — Do Son Eau de toilette (튜베로즈 · 오렌지 블로썸 · 자스민 · 마린 어코드) <a href="https://us.diptyqueparis.com/en-us/products/eau-de-toilette-do-son-doson100v2" target="_blank" rel="noopener noreferrer">diptyqueparis.com</a>',
+        '메종 마르지엘라 공식몰 — 레플리카 바이 더 파이어플레이스 오 드 뚜왈렛 (₩240,000 · 100ml · 탑 노트 핑크 페퍼·오렌지 플라워·클로브 오일) <a href="https://www.maisonmargiela.com/ko-kr/replica-by-the-fireplace-eau-de-toilette-%7C-maison-margiela-S33YX0024S11331961.html" target="_blank" rel="noopener noreferrer">maisonmargiela.com</a>',
+        '르 라보 공식몰 — 상탈 33 오 드 퍼퓸 (카다멈·아이리스·바이올렛·암브록스·샌달우드·시더우드·가죽 머스크) <a href="https://www.lelabofragrances.co.kr/santal-33-987.html" target="_blank" rel="noopener noreferrer">lelabofragrances.co.kr</a>',
+        '글로우픽 — 탬버린즈 퍼퓸 [카모] (4.42 · 리뷰 38건 · 159,000원/50ml) <a href="https://www.glowpick.com/products/160455" target="_blank" rel="noopener noreferrer">glowpick.com</a>',
+        '글로우픽 — 조말론 우드 세이지 앤 씨 솔트 코롱 (4.28 · 리뷰 669건 · 재구매 의향 78% · 추천 72% · 어워드 7회) <a href="https://www.glowpick.com/products/16805" target="_blank" rel="noopener noreferrer">glowpick.com</a>',
+        '글로우픽 — 딥티크 도 손 오 드 뚜왈렛 (4.00 · 리뷰 274건) <a href="https://www.glowpick.com/products/8950" target="_blank" rel="noopener noreferrer">glowpick.com</a>',
+        '글로우픽 — 메종 마르지엘라 레플리카 바이 더 파이어플레이스 오 드 뚜왈렛 (4.41 · 리뷰 35건 · 재구매 의향 60%) <a href="https://www.glowpick.com/products/126950" target="_blank" rel="noopener noreferrer">glowpick.com</a>',
+        '글로우픽 — 르 라보 상탈 33 오 드 퍼퓸 (4.25 · 리뷰 162건 · 재구매 의향 53% · 스파이시향수 4위) <a href="https://www.glowpick.com/products/17308" target="_blank" rel="noopener noreferrer">glowpick.com</a>',
+        '향수픽 — 탬버린즈 퍼퓸 카모 공식몰 가격 11ml 43,000원 · 50ml 159,000원 (2026-12-01 확인) <a href="https://perfume.imch.app/perfume/tamburins-perfume-chamo" target="_blank" rel="noopener noreferrer">perfume.imch.app</a>',
+        '신세계백화점몰 — 딥티크 오 드 뚜왈렛 50ml 203,000원 · 100ml 282,000원 <a href="https://m-deptmall.shinsegae.com/brandStore/diptyqueparis/sub.ssg?ctgId=6000276139" target="_blank" rel="noopener noreferrer">m-deptmall.shinsegae.com</a>',
+        '신세계백화점몰 — 조말론 우드 세이지 앤 씨 솔트 코롱 30ml 110,000원 · 100ml 245,000원 <a href="https://deptmall.shinsegae.com/brandStore/jomalonelondon/best.ssg" target="_blank" rel="noopener noreferrer">deptmall.shinsegae.com</a>',
+        '갤러리아몰 — 메종 마르지엘라 바이 더 파이어플레이스 EDT 30ml 129,000원 · 100ml 240,000원 <a href="https://www.galleria.co.kr/shop/initPlanShopDtl.action?disp_ctg_no=2501112217" target="_blank" rel="noopener noreferrer">galleria.co.kr</a>',
+        '노트향 — 르 라보 상탈 33 용량별 가격 15ml 140,000원 · 50ml 319,000원 · 100ml 462,000원 (공식 채널 기준, 2026-08-30) <a href="https://notehyang.com/lelabo/santal-33/" target="_blank" rel="noopener noreferrer">notehyang.com</a>',
+        '글라모리 — 메종 마르지엘라 바이 더 파이어플레이스 EDT 노트 정리 (2026-11-13) <a href="https://blog.glamory.co.kr/maison-margiela-by-the-fireplace-edt-guide/" target="_blank" rel="noopener noreferrer">blog.glamory.co.kr</a>',
+        '코스모폴리탄 코리아 — 겨울 향수 추천, 코트에 잘 어울리는 우디 향수 6 (2026-12-16) <a href="https://www.cosmopolitan.co.kr/article/1914955" target="_blank" rel="noopener noreferrer">cosmopolitan.co.kr</a>',
+    ]
+    watch_html = """
+  <section class="watch" aria-labelledby="watch-title">
+    <h2 id="watch-title">함께 보기 — 겨울 향수, 1분 사용법 (오답노트)</h2>
+    <p class="watch-lead">향수 뿌리고 손목을 비비면 탑노트가 빨리 날아갑니다. 15~20cm 거리에서 맥박 부위 2~3곳에 뿌리고 비비지 말고 그대로 말리기, 겨울에는 평소보다 1~2회 적게. <b>향수 올바른 사용법</b>과 EDT·EDP 농도 차이를 1분으로 정리한 영상입니다.</p>
+    <div class="watch-links"><a class="watch-link" href="https://www.tiktok.com/@odapnote_kr/video/7723129417169669377" target="_blank" rel="noopener noreferrer">틱톡에서 보기 ↗</a><a class="watch-link" href="https://www.instagram.com/reel/DhXJ7vwPn9J/" target="_blank" rel="noopener noreferrer">인스타그램에서 보기 ↗</a></div>
+    <p class="watch-meta">제품 오답노트 (@odapnote_kr) · 향수 올바른 사용법 편 · SILLAGE와 별도로 제작된 외부 1분 영상입니다.</p>
+  </section>
+"""
+    return article_page(
+        slug="winter-perfume-5-2026.html",
+        title=title,
+        meta_title="겨울 데일리 향수 5종 비교: 159,000원 탬버린즈 카모부터 319,000원 상탈 33까지",
+        desc=desc,
+        crumb=[("향수", ""), ("겨울 데일리 5종", "")],
+        chips=[("rose", "겨울 향수"), ("gold", "5종 비교"), ("", "정가 · 노트")],
+        lede="겨울에는 같은 양을 뿌려도 향이 완만하게 퍼진다. 한겨울 코트 위에서는 묵직한 우디가 힘을 내고, 사무실처럼 오래 앉아 있는 날에는 가벼운 우디가 맞다. 정가 15만 원대 국내 니치부터 31만 원대 르 라보까지, 지금 공식몰에서 살 수 있는 5종을 숫자와 노트로 맞세웠다.",
+        meta_bits=["발행 2026.12.26", "가격 확인 2026.12.26", "읽는 시간 9분", "편집부 작성"],
+        cover_svg=art_perfume(),
+        cover_caption="일러스트: SILLAGE 편집부. 제품 사진이 아닌 개념 일러스트입니다.",
+        keybox=keybox, body=body, sources=sources,
+        watch_html=watch_html,
+        source_date="2026.12.26",
+        date_iso="2026-12-26",
+    )
+
+
 # ==========================================================================
 # SEO FILES
 # ==========================================================================
 
 def build_sitemap():
     urls = [
-        ("", "1.0"),
-        ("articles/dior-lip-glow.html", "0.9"),
-        ("articles/hand-cream-jomalone-loccitane.html", "0.9"),
-        ("articles/oliveyoung-ranking-2026-12.html", "0.9"),
-        ("budget/index.html", "0.7"),
+        ("", "1.0", DATE_ISO),
+        ("articles/dior-lip-glow.html", "0.9", DATE_ISO),
+        ("articles/hand-cream-jomalone-loccitane.html", "0.9", DATE_ISO),
+        ("articles/oliveyoung-ranking-2026-12.html", "0.9", DATE_ISO),
+        ("articles/winter-perfume-5-2026.html", "0.9", "2026-12-26"),
+        ("budget/index.html", "0.7", DATE_ISO),
     ]
     base = SITE_URL.rstrip("/") + "/"
     items = ""
-    for path, prio in urls:
+    for path, prio, mod in urls:
         items += (f"  <url>\n    <loc>{base}{path}</loc>\n"
-                  f"    <lastmod>{DATE_ISO}</lastmod>\n    <changefreq>weekly</changefreq>\n"
+                  f"    <lastmod>{mod}</lastmod>\n    <changefreq>weekly</changefreq>\n"
                   f"    <priority>{prio}</priority>\n  </url>\n")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1100,6 +1333,7 @@ def main():
         "articles/dior-lip-glow.html": build_dior(),
         "articles/hand-cream-jomalone-loccitane.html": build_handcream(),
         "articles/oliveyoung-ranking-2026-12.html": build_oliveyoung(),
+        "articles/winter-perfume-5-2026.html": build_perfume(),
     }
     for rel, content in pages.items():
         with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:

@@ -97,6 +97,7 @@ PAGES = [
     ('dior', 'articles/dior-lip-glow.html', '디올 립 글로우'),
     ('handcream', 'articles/hand-cream-jomalone-loccitane.html', '3만 원대 명품 핸드크림 비교'),
     ('oliveyoung', 'articles/oliveyoung-ranking-2026-12.html', '2026년 12월 올리브영 랭킹 TOP 5'),
+    ('perfume', 'articles/winter-perfume-5-2026.html', '겨울 데일리 향수 5종 비교'),
 ]
 EXPECT_BG = {'light': '#FFFFFF', 'dark': '#0F0F0F'}
 
@@ -166,9 +167,9 @@ def run():
         pg.goto(f'http://127.0.0.1:{PORT}/index.html', wait_until='load')
         pg.wait_for_timeout(200)
 
-        check(grp, '스토리 카드 3개', pg.locator('.story-card').count() == 3, pg.locator('.story-card').count())
+        check(grp, '스토리 카드 4개', pg.locator('.story-card').count() == 4, pg.locator('.story-card').count())
         check(grp, '특집 카드 1개', pg.locator('.story-card.is-featured').count() == 1, '')
-        check(grp, '필터 카운트 초기 17', pg.locator('[data-filter-count]').inner_text().strip() == '전체 17개', pg.locator('[data-filter-count]').inner_text())
+        check(grp, '필터 카운트 초기 18', pg.locator('[data-filter-count]').inner_text().strip() == '전체 18개', pg.locator('[data-filter-count]').inner_text())
         check(grp, '브랜드 아코디언 6개', pg.locator('details.acc[data-brand]').count() == 6, pg.locator('details.acc[data-brand]').count())
         check(grp, '큐레이션 그룹 3개', pg.locator('details.acc[data-cur]').count() == 3, pg.locator('details.acc[data-cur]').count())
         check(grp, '아코디언 초기 닫힘(DIOR)', not pg.locator('details[data-brand="dior"]').evaluate('d => d.open'), '')
@@ -236,8 +237,11 @@ def run():
         check(grp, "필터 '가성비' → 5개", visible_filter_count() == 5, visible_filter_count())
         click_pill('rank')
         check(grp, "필터 '올영 랭킹' → 6개", visible_filter_count() == 6, visible_filter_count())
+        click_pill('scent')
+        check(grp, "필터 '겨울 향수' → 1개", visible_filter_count() == 1 and pg.locator('[data-filter-count]').inner_text().strip() == '1개 항목', visible_filter_count())
+        check(grp, "필터 '겨울 향수' → 큐레이션 숨김", pg.locator('#curation').is_hidden(), '')
         click_pill('all')
-        check(grp, "필터 '전체' 복귀 → 17개", visible_filter_count() == 17 and pg.locator('[data-filter-count]').inner_text().strip() == '전체 17개', visible_filter_count())
+        check(grp, "필터 '전체' 복귀 → 18개", visible_filter_count() == 18 and pg.locator('[data-filter-count]').inner_text().strip() == '전체 18개', visible_filter_count())
         no_overflow(pg, grp, '필터 복귀 후')
         check(grp, '콘솔 에러 0', not CONSOLE_ERRORS, CONSOLE_ERRORS[:3])
         check(grp, '페이지 에러 0', not PAGE_ERRORS, PAGE_ERRORS[:3])
@@ -271,7 +275,7 @@ def run():
             check(grp, '본문 핵심 수치·고지', not missing, missing)
             check(grp, '한눈에 보기 4항목', pg.locator('.keybox li').count() == 4, pg.locator('.keybox li').count())
             check(grp, '출처 5개 이상', pg.locator('.sources li').count() >= 5, pg.locator('.sources li').count())
-            check(grp, '다른 글 카드 2개', pg.locator('.more .mini-card').count() == 2, pg.locator('.more .mini-card').count())
+            check(grp, '다른 글 카드 3개', pg.locator('.more .mini-card').count() == 3, pg.locator('.more .mini-card').count())
             check(grp, '커버 일러스트 렌더', pg.locator('.art-cover svg').bounding_box()['width'] > 300, pg.locator('.art-cover svg').bounding_box())
             check(grp, '뒤로가기 → index', pg.locator('.back-link').get_attribute('href') == '../index.html', '')
             check(grp, '푸터 공정위 안내', '공정거래위원회 대가성 안내' in pg.locator('footer').inner_text(), '')
@@ -294,6 +298,8 @@ def run():
         article_checks('dark', 'handcream', 'articles/hand-cream-jomalone-loccitane.html', ['₩34,000', '29,920원', '10ml', '60ml', '1,133원', '499원', '75,000원'])
         article_checks('light', 'oliveyoung', 'articles/oliveyoung-ranking-2026-12.html', ['25,300원', '27,900원', '26,820원', '26,900원', '28,500원', '알디콤', '9,950원'])
         article_checks('dark', 'oliveyoung', 'articles/oliveyoung-ranking-2026-12.html', ['25,300원', '27,900원', '26,820원', '26,900원', '28,500원', '알디콤', '9,950원'])
+        article_checks('light', 'perfume', 'articles/winter-perfume-5-2026.html', ['159,000원', '245,000원', '282,000원', '240,000원', '319,000원', '3,180원', '6,380원', '2,400원', '상탈 33', '카모', '도 손', '우드 세이지', '파이어플레이스'])
+        article_checks('dark', 'perfume', 'articles/winter-perfume-5-2026.html', ['159,000원', '245,000원', '282,000원', '240,000원', '319,000원', '3,180원', '6,380원', '2,400원', '상탈 33', '카모', '도 손', '우드 세이지', '파이어플레이스'])
 
         # article-specific counts
         c = ctxs['light']
@@ -308,6 +314,15 @@ def run():
         check('dior', '추천/비추천 카드 2개', pg.locator('.verdict').count() == 2, pg.locator('.verdict').count())
         check('dior', '주의 콜아웃 2개 이상', pg.locator('.callout.warn').count() >= 1 and pg.locator('.callout.note').count() >= 2, (pg.locator('.callout.warn').count(), pg.locator('.callout.note').count()))
         pg.close()
+        pg = c.new_page(); pg.goto(f'http://127.0.0.1:{PORT}/articles/winter-perfume-5-2026.html', wait_until='load')
+        check('perfume', '비교표 5행', pg.locator('.ptable .pt-row').count() == 5, pg.locator('.ptable .pt-row').count())
+        check('perfume', '노트 블록 5종', pg.locator('.notes').count() == 5, pg.locator('.notes').count())
+        check('perfume', '구매 링크 5개', pg.locator('.pbuy a').count() == 5 and pg.locator('.pbuy a[href^="https://"]').count() == 5, pg.locator('.pbuy a').count())
+        check('perfume', '영상 섹션 + 틱톡/인스타 링크', pg.locator('.watch').count() == 1 and pg.locator('.watch-link[href*="tiktok.com"]').count() == 1 and pg.locator('.watch-link[href*="instagram.com/reel/"]').count() == 1, pg.locator('.watch-link').count())
+        check('perfume', '본문 내부 링크 3개(핸드크림·디올·올영)', pg.locator('.art-body a[href="hand-cream-jomalone-loccitane.html"]').count() >= 1 and pg.locator('.art-body a[href="dior-lip-glow.html"]').count() >= 1 and pg.locator('.art-body a[href="oliveyoung-ranking-2026-12.html"]').count() >= 1, '')
+        check('perfume', '출처 기준일 2026.12.26', '기준일 2026.12.26' in pg.locator('.sources h2').inner_text(), pg.locator('.sources h2').inner_text())
+        check('perfume', 'JSON-LD datePublished 2026-12-26', '"datePublished": "2026-12-26"' in pg.locator('script[type="application/ld+json"]').first.inner_text(), '')
+        pg.close()
 
         # ---------- SEO files ----------
         def get(path):
@@ -315,7 +330,7 @@ def run():
                 return r.status, r.read().decode('utf-8')
         st, sm = get('sitemap.xml')
         locs = re.findall(r'<loc>(.*?)</loc>', sm)
-        check('seo', 'sitemap.xml 200 · URL 5개', st == 200 and len(locs) == 5, (st, len(locs)))
+        check('seo', 'sitemap.xml 200 · URL 6개', st == 200 and len(locs) == 6, (st, len(locs)))
         base = 'https://sillage-mag.vercel.app/'
         ok_loc = all(l.startswith(base) for l in locs)
         files_ok = all(os.path.exists(os.path.join(ROOT, l[len(base):] or 'index.html')) for l in locs)
@@ -353,8 +368,19 @@ def run():
         pg.locator('.rank-card').first.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
         pg.screenshot(path=os.path.join(SHOTS, 'article-oy-rank.png'))
         pg.close()
+        pg = c.new_page(); pg.goto(f'http://127.0.0.1:{PORT}/articles/winter-perfume-5-2026.html', wait_until='load')
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=os.path.join(SHOTS, 'article-perfume-top.png'))
+        pg.locator('.ptable').scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(SHOTS, 'article-perfume-table.png'))
+        pg.locator('.notes').first.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(SHOTS, 'article-perfume-notes.png'))
+        pg.locator('.watch').scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(SHOTS, 'article-perfume-watch.png'))
+        pg.screenshot(path=os.path.join(DL, 'channel-beauty-perfume.png'), full_page=True)
+        pg.close()
 
-        for name in ('channel-beauty-home.png', 'channel-beauty-article.png'):
+        for name in ('channel-beauty-home.png', 'channel-beauty-article.png', 'channel-beauty-perfume.png'):
             fp = os.path.join(DL, name)
             check('screenshots', f'{name} 생성', os.path.exists(fp) and os.path.getsize(fp) > 50000, (os.path.exists(fp), os.path.getsize(fp) if os.path.exists(fp) else 0))
 
