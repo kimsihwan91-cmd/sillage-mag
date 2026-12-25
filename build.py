@@ -606,7 +606,7 @@ def more_cards(current_slug):
 
 
 def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, cover_svg,
-                 cover_caption, keybox, body, sources, depth=1):
+                 cover_caption, keybox, body, sources, depth=1, watch_html=""):
     chips_html = "".join(
         f'<span class="chip{" chip-" + c if c else ""}">{t}</span>' for c, t in chips
     )
@@ -671,7 +671,7 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
     <h2>확인한 출처 · 기준일 2026.12.24</h2>
     <ol>{srcs}</ol>
   </section>
-
+{watch_html}
   <section class="more" aria-labelledby="more-title">
     <h2 id="more-title">이번 호의 다른 글</h2>
     <div class="more-grid">{more_cards(slug)}</div>
@@ -911,6 +911,15 @@ def build_handcream():
         '티스토리 — 록시땅 미니 핸드크림 6종 키트 언박싱 후기 (2026-01-16) <a href="https://sonkolee22.tistory.com/151" target="_blank" rel="noopener noreferrer">sonkolee22.tistory.com</a>',
         '롯데ON — 록시땅 퍼퓸드 핸드 크림 30ml 컬렉션 (17,000원) <a href="https://www.lotteon.com/product/LE1221145430?mall_no=1&sitmNo=LE1221145430_1327718104" target="_blank" rel="noopener noreferrer">lotteon.com</a>',
     ]
+    # 함께 보기 — 제품 오답노트(@odapnote_kr) 향수 사용법 1분 영상 (Muse 향수 편, T02↔T03)
+    watch_html = """
+  <section class="watch" aria-labelledby="watch-title">
+    <h2 id="watch-title">함께 보기 — 1분 영상 (오답노트)</h2>
+    <p class="watch-lead">향수 뿌리고 손목을 비비면 탑노트가 빨리 날아갑니다. 15~20cm 거리에서 맥박 부위 2~3곳에 뿌리고 비비지 말고 그대로 말리기, 오래 가려면 EDT·EDP 농도 표기부터. <b>향수 올바른 사용법</b>을 1분으로 정리한 영상입니다.</p>
+    <div class="watch-links"><a class="watch-link" href="https://www.tiktok.com/@odapnote_kr/video/7723129417169669377" target="_blank" rel="noopener noreferrer">틱톡에서 보기 ↗</a><a class="watch-link" href="https://www.instagram.com/reel/DhXJ7vwPn9J/" target="_blank" rel="noopener noreferrer">인스타그램에서 보기 ↗</a></div>
+    <p class="watch-meta">제품 오답노트 (@odapnote_kr) · 향수 올바른 사용법 편 · SILLAGE와 별도로 제작된 외부 1분 영상입니다.</p>
+  </section>
+"""
     return article_page(
         slug="hand-cream-jomalone-loccitane.html",
         title=title,
@@ -923,6 +932,7 @@ def build_handcream():
         cover_svg=art_handcream(),
         cover_caption="일러스트: SILLAGE 편집부. 제품 사진이 아닌 개념 일러스트입니다.",
         keybox=keybox, body=body, sources=sources,
+        watch_html=watch_html,
     )
 
 
