@@ -110,8 +110,10 @@ p{word-break:keep-all;overflow-wrap:anywhere}
 .top-nav a{padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .top-nav a:hover,.top-nav a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
 
-/* ---------- hero (typographic masthead only) ---------- */
+/* ---------- hero (typographic masthead + editorial hero image) ---------- */
 .cover{padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.cover-hero{margin:22px 0 0;border:1px solid var(--line);overflow:hidden;background:var(--art-bg)}
+.cover-hero img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .eyebrow{
   margin:0 0 12px;font-size:10px;letter-spacing:.24em;color:var(--muted);
   font-weight:700;text-transform:uppercase;
@@ -178,6 +180,9 @@ p{word-break:keep-all;overflow-wrap:anywhere}
 .story-grid{display:block}
 .story-card{border-bottom:1px solid var(--line)}
 .story-link{display:block;padding:22px 0 20px}
+.story-thumb{margin:0 0 14px;border:1px solid var(--line);overflow:hidden;background:var(--art-bg)}
+.story-thumb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .5s ease}
+.story-link:hover .story-thumb img,.story-link:focus-visible .story-thumb img{transform:scale(1.02)}
 .story-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
 .story-badge{
   font-family:var(--font-sans);font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--ink);
@@ -326,7 +331,7 @@ p{word-break:keep-all;overflow-wrap:anywhere}
 }
 .art-meta b{font-weight:600;color:var(--ink-2)}
 .art-cover{margin:0 0 24px;border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--art-bg)}
-.art-cover svg{display:block;width:100%;height:auto}
+.art-cover img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .art-cover figcaption{
   padding:8px 12px 9px;font-size:10px;color:var(--faint);background:var(--bg);border-top:1px solid var(--line);line-height:1.55;
 }

@@ -34,13 +34,38 @@ DATE_HUMAN = "2026.12.24"
 DATE_ISO = "2026-12-24"
 PRICE_NOTE = "가격 확인 기준일 2026.12.24"
 
+# ------------------------------ EDITORIAL IMAGES ------------------------------
+# AI로 생성한 개념 스틸라이프(1248×832 · 3:2). 실제 제품 사진이 아니다.
+IMG_DIR = "assets/img"
+IMG_W, IMG_H = 1248, 832
+IMG_HOME = ("home-hero", "아이보리 배경 위 유리 향수병과 드롭퍼, 세라믹 접시 — 실라주 2026년 12월호 대표 이미지")
+
+
+def img_url(name):
+    return f"{SITE_URL.rstrip('/')}/{IMG_DIR}/{name}.jpg"
+
+
+def picture(name, alt, loading="lazy", fetchpriority=None, cls="", depth=0):
+    """WebP 우선 + 최적화 JPG 폴백 <picture>. width/height로 레이아웃 시프트 방지."""
+    prefix = "../" * depth
+    fp = f' fetchpriority="{fetchpriority}"' if fetchpriority else ""
+    c = f' class="{cls}"' if cls else ""
+    return (f'<picture><source srcset="{prefix}{IMG_DIR}/{name}.webp" type="image/webp">'
+            f'<img{c} src="{prefix}{IMG_DIR}/{name}.jpg" width="{IMG_W}" height="{IMG_H}" '
+            f'loading="{loading}" decoding="async"{fp} alt="{_amp(alt)}"></picture>')
+
+
 # 공통 CSS(글레어) — 아티클 경로 깊이에 맞춰 상대 경로를 붙인다
 
-def head(title, desc, path, og_type="website", jsonld=None, depth=0):
+def head(title, desc, path, og_type="website", jsonld=None, depth=0, og_image=None, og_image_alt=""):
     """path: 사이트 루트 기준 파일 경로 (index.html, articles/xxx.html)"""
     prefix = "../" * depth
     canonical = SITE_URL.rstrip("/") + "/" + ("" if path == "index.html" else path)
     full_title = title if title.startswith(SITE_NAME) else f"{title} | {SITE_NAME} {SITE_NAME_KO}"
+    og_name = og_image or IMG_HOME[0]
+    og_default_alt = IMG_HOME[1] if og_name == IMG_HOME[0] else f"{SITE_NAME} {SITE_NAME_KO} 대표 이미지"
+    og_url = _amp(img_url(og_name))
+    og_alt = _amp(og_image_alt or og_default_alt)
     ld = ""
     if jsonld:
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>\n"
@@ -70,9 +95,16 @@ def head(title, desc, path, og_type="website", jsonld=None, depth=0):
 <meta property="og:title" content="{tt}">
 <meta property="og:description" content="{dd}">
 <meta property="og:url" content="{cc}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{og_url}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{IMG_W}">
+<meta property="og:image:height" content="{IMG_H}">
+<meta property="og:image:alt" content="{og_alt}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{tt}">
 <meta name="twitter:description" content="{dd}">
+<meta name="twitter:image" content="{og_url}">
+<meta name="twitter:image:alt" content="{og_alt}">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 {ld}</head>
 <body data-page="{path}">
@@ -434,22 +466,26 @@ CURATION = [
 
 STORIES = [
     {"slug": "dior-lip-glow.html", "featured": True, "tags": "steady", "badge": "DIOR",
-     "chips": [("rose", "스테디셀러"), ("", "대기업 · 명품")], "art": art_dior,
+     "chips": [("rose", "스테디셀러"), ("", "대기업 · 명품")],
+     "img": "dior-lip-glow", "img_alt": "화이트 대리석 위 로즈 핑크 립밤과 선 스워치 — 디올 립 글로우 기사 대표 이미지(개념 이미지)",
      "title": "디올 립 글로우 50,000원, ‘선물 실패 0%’인 이유 &amp; 주의할 점 2가지",
      "excerpt": "5만 원짜리 립밤이 6천 건 넘는 후기에서도 4.8점대를 유지하는 이유가 있다. 다만 ‘실패 0%’는 우스갯소리다. 사기 전에 꼭 봐야 할 두 가지를 먼저 적는다.",
      "mins": "6분"},
     {"slug": "hand-cream-jomalone-loccitane.html", "featured": False, "tags": "steady", "badge": "JO MALONE · L'OCCITANE",
-     "chips": [("rose", "스테디셀러"), ("gold", "향 · 핸드크림")], "art": art_handcream,
+     "chips": [("rose", "스테디셀러"), ("gold", "향 · 핸드크림")],
+     "img": "hand-cream", "img_alt": "자연광 아래 놓인 무지 화이트 핸드크림 튜브와 크림 한 점 — 조말론 vs 록시땅 핸드크림 비교 대표 이미지(개념 이미지)",
      "title": "3만 원대 명품 핸드크림 비교: 조말론 30ml vs 록시땅 6종 키트",
      "excerpt": "정가는 둘 다 34,000원. 그런데 손에 남는 양은 30ml와 60ml로 두 배다. 선물용으로 하나만 고른다면 어느 쪽이 맞을까.",
      "mins": "5분"},
     {"slug": "oliveyoung-ranking-2026-12.html", "featured": False, "tags": "rank rising smart", "badge": "OLIVE YOUNG",
-     "chips": [("rose", "올영 랭킹"), ("gold", "12월 실시간")], "art": art_ranking,
+     "chips": [("rose", "올영 랭킹"), ("gold", "12월 실시간")],
+     "img": "oliveyoung-ranking", "img_alt": "화이트 대리석 위 세럼·토너·크림·펌프를 정렬한 데일리 스킨케어 플랫레이 — 12월 올리브영 랭킹 대표 이미지(개념 이미지)",
      "title": "2026년 12월 올리브영 랭킹 TOP 5: 1만~3만 원대 진짜 팔리는 것만",
      "excerpt": "12월 올리브영은 ‘2026 어워즈’ 기획이 판을 깔았다. 공식몰 판매랭킹에서 1만~3만 원대 뷰티 품목만 추려 상위 5개를 골랐다.",
      "mins": "6분"},
     {"slug": "winter-perfume-5-2026.html", "featured": False, "tags": "scent", "badge": "WINTER SCENT", "date": "2026.12.26",
-     "chips": [("rose", "겨울 향수"), ("gold", "5종 비교"), ("", "정가 · 노트")], "art": art_perfume,
+     "chips": [("rose", "겨울 향수"), ("gold", "5종 비교"), ("", "정가 · 노트")],
+     "img": "winter-perfume-5", "img_alt": "햇살 드는 린넨 테이블 위 무지 향수병 5종 — 겨울 데일리 향수 5종 비교 대표 이미지(개념 이미지)",
      "title": "겨울 데일리 향수 5종 비교: 159,000원 탬버린즈 카모부터 319,000원 상탈 33까지",
      "excerpt": "겨울에 무겁지 않게 하루를 버텨줄 향 5종을 공식 정가·노트·ml당 가격·글로우픽 리뷰로 맞세웠다. ml당 2,400원 마르지엘라부터 6,380원 르 라보까지.",
      "mins": "9분"},
@@ -461,9 +497,12 @@ def story_card(s):
         f'<span class="chip{" chip-" + c if c else ""}">{t}</span>' for c, t in s["chips"]
     )
     cls = "story-card is-featured filter-item" if s["featured"] else "story-card filter-item"
+    thumb = ""
+    if s.get("img"):
+        thumb = f'<figure class="story-thumb">{picture(s["img"], s["img_alt"], loading="lazy")}</figure>\n    '
     return f"""<article class="{cls}" data-tags="{s['tags']}">
   <a class="story-link" href="articles/{s['slug']}">
-    <div class="story-kicker"><span class="story-badge">{s['badge']}</span><span class="chips">{chips}</span></div>
+    {thumb}<div class="story-kicker"><span class="story-badge">{s['badge']}</span><span class="chips">{chips}</span></div>
     <h3 class="story-title">{s['title']}</h3>
     <p class="story-excerpt">{s['excerpt']}</p>
     <div class="story-meta"><span>{s.get('date', DATE_HUMAN)}</span><span>읽는 시간 {s['mins']}</span><span class="arrow">읽기 →</span></div>
@@ -555,7 +594,8 @@ def build_index():
         "inLanguage": "ko-KR",
         "publisher": {"@type": "Organization", "name": SITE_NAME},
     }
-    html_doc = head(title, desc, "index.html", jsonld=jsonld, depth=0)
+    html_doc = head(title, desc, "index.html", jsonld=jsonld, depth=0,
+                    og_image=IMG_HOME[0], og_image_alt=IMG_HOME[1])
     html_doc += f"""
 <header class="masthead">
   <div class="masthead-in wrap">
@@ -573,7 +613,8 @@ def build_index():
     <p class="eyebrow">BEAUTY &amp; SCENT — ISSUE 01 · DEC 2026</p>
     <h1 class="cover-title" id="cover-title">향은 남고,<br><em>빛은 겹친다.</em></h1>
     <p class="cover-lede">5만 원 이하 스몰 럭셔리부터 12월 올리브영 랭킹, 겨울 데일리 향수 5종까지. 확인된 가격과 실제 후기로만 골랐습니다.</p>
-    <a class="cover-link" href="budget/index.html">나투 열기 → <span class="cover-link-sub">나에게 투자한다</span></a>
+    <figure class="cover-hero">{picture(IMG_HOME[0], IMG_HOME[1], loading="eager", fetchpriority="high")}</figure>
+    <a class="cover-link" href="budget/">나투 열기 → <span class="cover-link-sub">나에게 투자한다</span></a>
   </section>
 
   <section class="section" id="stories" aria-labelledby="stories-title">
@@ -622,7 +663,7 @@ def build_index():
     <p class="eyebrow">NATU — 나에게 투자한다</p>
     <h2 id="app-title">나투 <span class="app-name-en">NATU</span></h2>
     <p class="app-desc">오늘의 나투, 예산 안에서 딱 맞게. 3만·5만·7만 원 예산으로 뷰티·스몰 럭셔리·향수 쇼핑을 끝내는 토너먼트형 앱. {SITE_NAME}의 리뷰 카드가 추천 결과와 연결됩니다.</p>
-    <a class="slot-link" data-slot="beauty-budget-app" data-status="live" href="budget/index.html">나투 열기 → <span class="slot-sub">나에게 투자한다</span></a>
+    <a class="slot-link" data-slot="beauty-budget-app" data-status="live" href="budget/">나투 열기 → <span class="slot-sub">나에게 투자한다</span></a>
     <p class="aff-line">제휴 링크 슬롯 — <span class="aff-slot" data-affiliate-provider="oliveyoung" data-affiliate-status="pending">올리브영</span> · <span class="aff-slot" data-affiliate-provider="zigzag" data-affiliate-status="pending">지그재그</span> · <span class="aff-slot" data-affiliate-provider="coupang" data-affiliate-status="pending">쿠팡</span> <span class="aff-state">등록 대기</span></p>
   </section>
 </main>
@@ -648,9 +689,11 @@ def more_cards(current_slug):
     return out
 
 
-def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, cover_svg,
+def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, cover_img,
                  cover_caption, keybox, body, sources, depth=1, watch_html="", source_date="2026.12.24", date_iso=None):
     date_val = date_iso or DATE_ISO
+    cover_name, cover_alt = cover_img
+    cover_html = picture(cover_name, cover_alt, loading="eager", fetchpriority="high", depth=depth)
     chips_html = "".join(
         f'<span class="chip{" chip-" + c if c else ""}">{t}</span>' for c, t in chips
     )
@@ -676,9 +719,11 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
         "articleSection": chips[0][1],
         "author": {"@type": "Organization", "name": f"{SITE_NAME} 편집부"},
         "publisher": {"@type": "Organization", "name": SITE_NAME},
+        "image": [img_url(cover_name)],
         "mainEntityOfPage": SITE_URL.rstrip("/") + "/articles/" + slug,
     }
-    html_doc = head(meta_title, desc, "articles/" + slug, og_type="article", jsonld=jsonld, depth=depth)
+    html_doc = head(meta_title, desc, "articles/" + slug, og_type="article", jsonld=jsonld, depth=depth,
+                    og_image=cover_name, og_image_alt=cover_alt)
     html_doc += f"""
 <header class="art-masthead">
   <div class="art-topbar masthead-in wrap">
@@ -698,7 +743,7 @@ def article_page(slug, title, meta_title, desc, crumb, chips, lede, meta_bits, c
   </header>
 
   <figure class="art-cover">
-    {cover_svg}
+    {cover_html}
     <figcaption>{cover_caption}</figcaption>
   </figure>
 
@@ -831,8 +876,8 @@ def build_dior():
         chips=[("rose", "스테디셀러"), ("", "대기업 · 명품"), ("gold", "DIOR")],
         lede="5만 원짜리 립밤이 6천 건 넘는 후기에서 평균 4.8점대를 유지하는 이유가 있다. 다만 ‘실패 0%’는 우스갯소리다. 사기 전에 알아야 할 두 가지를 먼저 적는다.",
         meta_bits=["발행 2026.12.24", "가격 확인 2026.12.24", "읽는 시간 6분", "편집부 작성"],
-        cover_svg=art_dior(),
-        cover_caption="일러스트: SILLAGE 편집부. 제품 사진이 아닌 개념 일러스트입니다.",
+        cover_img=("dior-lip-glow", "화이트 대리석 위 로즈 핑크 립밤과 선 스워치 — 디올 립 글로우 기사 대표 이미지(개념 이미지)"),
+        cover_caption="대표 이미지: SILLAGE 편집부 제작 개념 스틸라이프(AI 생성). 실제 제품 사진이 아닙니다.",
         keybox=keybox, body=body, sources=sources,
     )
 
@@ -973,8 +1018,8 @@ def build_handcream():
         chips=[("rose", "스테디셀러"), ("gold", "향 · 핸드크림"), ("", "선물 비교")],
         lede="정가는 둘 다 34,000원. 그런데 손에 남는 양은 30ml와 60ml로 두 배다. 선물용으로 하나만 고른다면 어느 쪽이 맞을까.",
         meta_bits=["발행 2026.12.24", "가격 확인 2026.12.24", "읽는 시간 5분", "편집부 작성"],
-        cover_svg=art_handcream(),
-        cover_caption="일러스트: SILLAGE 편집부. 제품 사진이 아닌 개념 일러스트입니다.",
+        cover_img=("hand-cream", "자연광 아래 놓인 무지 화이트 핸드크림 튜브와 크림 한 점 — 조말론 vs 록시땅 핸드크림 비교 대표 이미지(개념 이미지)"),
+        cover_caption="대표 이미지: SILLAGE 편집부 제작 개념 스틸라이프(AI 생성). 실제 제품 사진이 아닙니다.",
         keybox=keybox, body=body, sources=sources,
         watch_html=watch_html,
     )
@@ -1090,8 +1135,8 @@ def build_oliveyoung():
         chips=[("rose", "올영 랭킹"), ("gold", "12월 실시간"), ("", "1만~3만 원대")],
         lede="12월 올리브영은 ‘2026 어워즈’ 기획이 판을 깔았다. 공식몰 판매랭킹(전체)에서 1만~3만 원대 뷰티 품목만 추려 상위 5개를 골랐다. 건강식품과 3만 원 초과, 1만 원 미만은 뺐다.",
         meta_bits=["발행 2026.12.24", "랭킹 확인 2026.12.24 오전", "읽는 시간 6분", "편집부 작성"],
-        cover_svg=art_ranking(),
-        cover_caption="일러스트: SILLAGE 편집부. 실제 판매 순위를 도식화한 개념 일러스트입니다.",
+        cover_img=("oliveyoung-ranking", "화이트 대리석 위 세럼·토너·크림·펌프를 정렬한 데일리 스킨케어 플랫레이 — 12월 올리브영 랭킹 대표 이미지(개념 이미지)"),
+        cover_caption="대표 이미지: SILLAGE 편집부 제작 개념 스틸라이프(AI 생성). 실제 제품 사진이 아닙니다.",
         keybox=keybox, body=body, sources=sources,
     )
 
@@ -1275,8 +1320,8 @@ def build_perfume():
         chips=[("rose", "겨울 향수"), ("gold", "5종 비교"), ("", "정가 · 노트")],
         lede="겨울에는 같은 양을 뿌려도 향이 완만하게 퍼진다. 한겨울 코트 위에서는 묵직한 우디가 힘을 내고, 사무실처럼 오래 앉아 있는 날에는 가벼운 우디가 맞다. 정가 15만 원대 국내 니치부터 31만 원대 르 라보까지, 지금 공식몰에서 살 수 있는 5종을 숫자와 노트로 맞세웠다.",
         meta_bits=["발행 2026.12.26", "가격 확인 2026.12.26", "읽는 시간 9분", "편집부 작성"],
-        cover_svg=art_perfume(),
-        cover_caption="일러스트: SILLAGE 편집부. 제품 사진이 아닌 개념 일러스트입니다.",
+        cover_img=("winter-perfume-5", "햇살 드는 린넨 테이블 위 무지 향수병 5종 — 겨울 데일리 향수 5종 비교 대표 이미지(개념 이미지)"),
+        cover_caption="대표 이미지: SILLAGE 편집부 제작 개념 스틸라이프(AI 생성). 실제 제품 사진이 아닙니다.",
         keybox=keybox, body=body, sources=sources,
         watch_html=watch_html,
         source_date="2026.12.26",
@@ -1290,12 +1335,12 @@ def build_perfume():
 
 def build_sitemap():
     urls = [
-        ("", "1.0", DATE_ISO),
-        ("articles/dior-lip-glow.html", "0.9", DATE_ISO),
-        ("articles/hand-cream-jomalone-loccitane.html", "0.9", DATE_ISO),
-        ("articles/oliveyoung-ranking-2026-12.html", "0.9", DATE_ISO),
+        ("", "1.0", "2026-12-26"),
+        ("articles/dior-lip-glow.html", "0.9", "2026-12-26"),
+        ("articles/hand-cream-jomalone-loccitane.html", "0.9", "2026-12-26"),
+        ("articles/oliveyoung-ranking-2026-12.html", "0.9", "2026-12-26"),
         ("articles/winter-perfume-5-2026.html", "0.9", "2026-12-26"),
-        ("budget/index.html", "0.7", DATE_ISO),
+        ("budget/", "0.7", "2026-12-26"),
     ]
     base = SITE_URL.rstrip("/") + "/"
     items = ""

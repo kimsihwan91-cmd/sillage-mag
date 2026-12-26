@@ -21,13 +21,15 @@ work/channel-beauty/
 ├─ assets/
 │  ├─ style.css             # 매거진 테마 (라이트/다크 · #FCFAF8/#FFFFFF/#231C1E/#C97A7E/#B8926A)
 │  ├─ app.js                # 알약 필터 + 아코디언 그룹 자동 열기/닫기 (의존성 0)
+│  ├─ img/                  # 대표 이미지 5종 (AI 생성 개념 스틸라이프 · 1248×832 · jpg+webp)
 │  └─ favicon.svg
 ├─ index.html               # 홈 (생성물)
 ├─ budget/index.html        # `뷰티 예산 꽉 채우기` 앱 → 라이브 /budget
 ├─ articles/
 │  ├─ dior-lip-glow.html
 │  ├─ hand-cream-jomalone-loccitane.html
-│  └─ oliveyoung-ranking-2026-12.html
+│  ├─ oliveyoung-ranking-2026-12.html
+│  └─ winter-perfume-5-2026.html
 ├─ sitemap.xml · robots.txt  # 생성물
 ├─ test_e2e.py              # Playwright E2E (390×844 · light/dark · 오프라인)
 ├─ _shots/                  # 검수용 스크린샷 (섹션별 · 다크 · 데스크톱)
@@ -102,7 +104,7 @@ python3 test_e2e.py       # E2E 236개 체크
 
 ### 남은 것
 1. **제휴 링크 등록** — 올리브영·지그재그·쿠팡 파트너스 승인/ID를 받으면 `.aff-slot`을 `<a>`로 교체하고 각 카드 하단에 공정위 대가성 문구를 활성화. (현재 슬롯은 `등록 대기` 표기, 외부로 나가는 제휴 링크 없음)
-3. **OG 이미지** — 현재 `twitter:card=summary`(이미지 없음). 1200×630 PNG를 `assets/og-cover.png`로 만들면 `og:image` 한 줄 추가.
+3. **OG 이미지** — ✅ 2026-12-26 해결: 5개 페이지 모두 `og:image` 1248×832 JPG + `twitter:card=summary_large_image` 설정(§10).
 4. **도메인·사업자 정보** — 도메인/사업자등록번호·통신판매업 신고 등 공개용 정보는 확정 후 푸터에 추가.
 5. **다음 호 콘텐츠** — YSL·탬버린즈·논픽션 상세 리뷰, 2027년 1월 첫 주 올리브영 랭킹 갱신(랭킹은 시간 단위로 변동).
 
@@ -150,3 +152,23 @@ Muse T05 크로스 검수 지적: *"예쁘고 빠름, 근데 상품 사진 없�
 
 - 올리브영 직링크는 봇 차단(Cloudflare 403) 때문에 curl로 직접 열리지 않지만, 2026-12-26 검색 스니펫에 노출된 올리브영 상품 페이지(제목·goodsNo·가격·용량·10ml당 표시가)로 대조 확인. 카카오 선물 product URL·탬버린즈 공식 URL은 HTTP 200 + og:title/상품명 직접 확인.
 - 검증: `python3 test_budget_e2e.py` → **205/205 PASS** (직링크 28/28 · 판매처 분포 19/8/1 · 용량·단가 26/28 · 비교 요약 전 카드 · 390px 넘침 0 · pageerror 0 · 외부 요청 0 · 다크 대비 통과).
+
+## 10. 대표 이미지 5종 제작·적용 (2026-12-26)
+
+시환 지시 "다른거도 이미지 넣을수있는건 다 넣어" → 홈 + 대표 글 4편에 에디토리얼 대표 이미지 5종을 생성·적용.
+
+| 파일 (`assets/img/`) | 사용처 | 내용 |
+|---|---|---|
+| `home-hero.jpg/.webp` | 홈 히어로(`.cover-hero`) · 홈 `og:image` | 아이보리 배경 위 유리 향수병·드롭퍼·세라믹 접시 (프렌치 뷰티 에디토리얼) |
+| `winter-perfume-5.jpg/.webp` | 겨울 향수 5종 글 · 홈 카드 4 | 햇살 드는 린넨 테이블 위 무지 향수병 5종 (앰버 빛·우드) |
+| `dior-lip-glow.jpg/.webp` | 디올 립 글로우 글 · 홈 카드 1(특집) | 화이트 대리석 위 로즈 립밤 + 선 스워치 매크로 |
+| `hand-cream.jpg/.webp` | 조말론 vs 록시땅 글 · 홈 카드 2 | 무지 화이트·크림 튜브 핸드크림 + 자연광 그림자 |
+| `oliveyoung-ranking.jpg/.webp` | 12월 올리브영 랭킹 글 · 홈 카드 3 | 세럼·토너·크림·펌프 정렬 플랫레이 |
+
+- 스펙: 1248×832(3:2) · JPG q84 progressive(63~142KB) + WebP q80(18~71KB) · `<picture>` WebP 우선/JPG 폴백 · `width`/`height` · `aspect-ratio:3/2` + `object-fit:cover` · 히어로·글 커버 `loading="eager" fetchpriority="high"`, 카드 썸네일 `loading="lazy"`.
+- 저작권: AI 생성(images CLI) 개념 스틸라이프 · 로고·브랜드 텍스트 0 · 각 글 캡션에 "개념 스틸라이프(AI 생성). 실제 제품 사진이 아닙니다." 명시.
+- OG: 5개 페이지 `og:image`(절대 URL `https://sillage-mag.vercel.app/assets/img/*.jpg`) + `og:image:width/height/alt` + `twitter:card=summary_large_image` + `twitter:image` + Article JSON-LD `image`.
+- SEO 수정: `sitemap.xml` `/budget/index.html` → **`/budget/`** 통일, 전 URL `lastmod 2026-12-26`, `budget/index.html`에 `<link rel="canonical" href="https://sillage-mag.vercel.app/budget/">` 추가. 홈의 `/budget` 내부 링크도 `budget/`로 통일.
+- 검증(2026-12-26): `test_e2e.py` **312/312 PASS** · `test_budget_e2e.py` **205/205 PASS** · `work/sillage_img_verify_1226.py`(390px 모바일 + 1280px 데스크톱 × 5페이지) **130/130 PASS** — pageerror 0 · 콘솔 에러 0 · 가로 넘침 0px · 이미지 전부 `naturalWidth>0` · 깨진 내부 링크 0 · og:image 파일 존재.
+- 산출 스크린샷: `downloads/sillage-img-1226-home.png`, `downloads/sillage-img-1226-perfume.png` (390px 풀페이지)
+- 참고: `test_e2e.py`의 아코디언 전부 펼친 홈 풀페이지 스크린샷은 페이지 높이가 8,201px(DSF2 = 16,402px > Chromium 16,384 한도)이라 `scale='css'`로 촬영하도록 수정.

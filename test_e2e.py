@@ -125,6 +125,7 @@ def run():
                 check(grp, 'meta description', bool(desc) and len(desc) > 50, desc)
                 check(grp, 'canonical', bool(pg.locator('link[rel="canonical"]').get_attribute('href')), '')
                 check(grp, 'og:title/description/url', all([meta(pg, 'meta[property="og:title"]'), meta(pg, 'meta[property="og:description"]'), meta(pg, 'meta[property="og:url"]')]), '')
+                check(grp, 'og:image + twitter summary_large_image', bool(meta(pg, 'meta[property="og:image"]')) and meta(pg, 'meta[name="twitter:card"]') == 'summary_large_image' and bool(meta(pg, 'meta[name="twitter:image"]')), meta(pg, 'meta[property="og:image"]'))
                 check(grp, 'viewport meta', 'width=device-width' in (pg.locator('meta[name="viewport"]').get_attribute('content') or ''), '')
                 check(grp, 'h1 하나', pg.locator('h1').count() == 1 and h1kw in pg.locator('h1').first.inner_text(), pg.locator('h1').count())
                 check(grp, '브랜드 SILLAGE 노출', 'SILLAGE' in pg.locator('header').first.inner_text(), '')
@@ -139,7 +140,9 @@ def run():
                 if key == 'home':
                     check(grp, '장식 SVG 배너 0 (플랫 미니멀)', svg_boxes == 0, svg_boxes)
                 else:
-                    check(grp, '커버 아트 SVG 렌더', svg_boxes >= 1, svg_boxes)
+                    cimg = pg.locator('.art-cover img').first
+                    cb = cimg.bounding_box() if cimg.count() else None
+                    check(grp, '대표 이미지 렌더 (art-cover img)', bool(cb) and cb['width'] > 300 and cimg.evaluate('i => i.complete && i.naturalWidth > 0'), cb)
                 no_overflow(pg, grp, '기본')
                 # all internal links resolve (file exists)
                 hrefs = pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))")
@@ -169,6 +172,10 @@ def run():
 
         check(grp, '스토리 카드 4개', pg.locator('.story-card').count() == 4, pg.locator('.story-card').count())
         check(grp, '특집 카드 1개', pg.locator('.story-card.is-featured').count() == 1, '')
+        check(grp, '홈 히어로 이미지 로드', pg.locator('.cover-hero img').count() == 1 and pg.locator('.cover-hero img').evaluate('i => i.complete && i.naturalWidth > 0'), pg.locator('.cover-hero img').evaluate('i => i.naturalWidth'))
+        pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(700)
+        check(grp, '스토리 카드 썸네일 4개 로드', pg.locator('.story-thumb img').count() == 4 and pg.evaluate("[...document.querySelectorAll('.story-thumb img')].every(i => i.complete && i.naturalWidth > 0)"), pg.locator('.story-thumb img').count())
+        pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(150)
         check(grp, '필터 카운트 초기 18', pg.locator('[data-filter-count]').inner_text().strip() == '전체 18개', pg.locator('[data-filter-count]').inner_text())
         check(grp, '브랜드 아코디언 6개', pg.locator('details.acc[data-brand]').count() == 6, pg.locator('details.acc[data-brand]').count())
         check(grp, '큐레이션 그룹 3개', pg.locator('details.acc[data-cur]').count() == 3, pg.locator('details.acc[data-cur]').count())
@@ -200,7 +207,7 @@ def run():
         pg.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
         pg.wait_for_timeout(150)
         no_overflow(pg, grp, '아코디언 전부 펼친 뒤')
-        pg.screenshot(path=os.path.join(SHOTS, 'home-light-full.png'), full_page=True)
+        pg.screenshot(path=os.path.join(SHOTS, 'home-light-full.png'), full_page=True, scale='css')
         pg.locator('#brands').scroll_into_view_if_needed()
         pg.wait_for_timeout(300)
         pg.screenshot(path=os.path.join(SHOTS, 'home-brands.png'))
@@ -252,7 +259,7 @@ def run():
         dpg = dctx.new_page(); attach(dpg)
         dpg.goto(f'http://127.0.0.1:{PORT}/index.html', wait_until='load')
         dpg.wait_for_timeout(200)
-        dpg.screenshot(path=os.path.join(SHOTS, 'home-dark-full.png'), full_page=True)
+        dpg.screenshot(path=os.path.join(SHOTS, 'home-dark-full.png'), full_page=True, scale='css')
         dpg.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
         dpg.wait_for_timeout(150)
         no_overflow(dpg, 'home/dark', '아코디언 전부 펼친 뒤')
@@ -276,7 +283,7 @@ def run():
             check(grp, '한눈에 보기 4항목', pg.locator('.keybox li').count() == 4, pg.locator('.keybox li').count())
             check(grp, '출처 5개 이상', pg.locator('.sources li').count() >= 5, pg.locator('.sources li').count())
             check(grp, '다른 글 카드 3개', pg.locator('.more .mini-card').count() == 3, pg.locator('.more .mini-card').count())
-            check(grp, '커버 일러스트 렌더', pg.locator('.art-cover svg').bounding_box()['width'] > 300, pg.locator('.art-cover svg').bounding_box())
+            check(grp, '대표 이미지 렌더', pg.locator('.art-cover img').evaluate('i => i.complete && i.naturalWidth > 0') and pg.locator('.art-cover img').bounding_box()['width'] > 300, pg.locator('.art-cover img').bounding_box())
             check(grp, '뒤로가기 → index', pg.locator('.back-link').get_attribute('href') == '../index.html', '')
             check(grp, '푸터 공정위 안내', '공정거래위원회 대가성 안내' in pg.locator('footer').inner_text(), '')
             ld = pg.locator('script[type="application/ld+json"]').first.inner_text()
@@ -333,8 +340,14 @@ def run():
         check('seo', 'sitemap.xml 200 · URL 6개', st == 200 and len(locs) == 6, (st, len(locs)))
         base = 'https://sillage-mag.vercel.app/'
         ok_loc = all(l.startswith(base) for l in locs)
-        files_ok = all(os.path.exists(os.path.join(ROOT, l[len(base):] or 'index.html')) for l in locs)
+        def _sitemap_file(loc):
+            rel = loc[len(base):] or 'index.html'
+            if rel.endswith('/'):
+                rel += 'index.html'
+            return os.path.exists(os.path.join(ROOT, rel))
+        files_ok = all(_sitemap_file(l) for l in locs)
         check('seo', 'sitemap URL↔파일 일치', ok_loc and files_ok, locs)
+        check('seo', 'sitemap /budget/ 통일 · lastmod 2026-12-26', 'https://sillage-mag.vercel.app/budget/' in locs and 'budget/index.html' not in sm and all(m == '2026-12-26' for m in re.findall(r'<lastmod>(.*?)</lastmod>', sm)), re.findall(r'<lastmod>(.*?)</lastmod>', sm))
         st, rb = get('robots.txt')
         check('seo', 'robots.txt 200 · Sitemap 표기', st == 200 and 'Sitemap: https://sillage-mag.vercel.app/sitemap.xml' in rb and 'Allow: /' in rb, rb)
         st, fav = get('assets/favicon.svg')
