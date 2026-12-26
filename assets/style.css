@@ -33,7 +33,7 @@
   --rose-deep:#7C3A44;
   --gold:#8C857D;
   --gold-deep:#6B645C;
-  --font-sans:'Pretendard','Pretendard Variable','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Apple SD Gothic Neo','Pretendard','Pretendard Variable','Noto Sans KR','Noto Sans CJK KR',sans-serif;
   --font-serif:Georgia,'Times New Roman','Noto Serif CJK KR','Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
 }
 @media (prefers-color-scheme: dark){
