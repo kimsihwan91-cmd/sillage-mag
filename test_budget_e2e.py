@@ -208,6 +208,17 @@ with sync_playwright() as pw:
     check(G, '모든 상품 url https · 출처 표기', all(i['url'].startswith('https://') and i['src'] for i in items))
     check(G, 'was(정가) 표기 상품은 was > price', all((i.get('was') or 0) > i['price'] for i in items if i.get('was')))
     check(G, '가짜 투표율·리뷰수·할인율 문구 없음', not any(k in json.dumps(items, ensure_ascii=False) for k in ['% 할인', '투표율', '리뷰 수', '찜 ']))
+    # v2 (2026-12-26): 직링크 · 용량 · 단가 데이터
+    check(G, '전 상품 직링크 28/28 (검색결과 링크 0)', len(items) == 28 and all(('getSearchMain.do' not in i['url'] and 'search' not in i['url'] and 'query=' not in i['url']) for i in items), str([i['id'] for i in items if 'getSearchMain.do' in i['url'] or 'query=' in i['url']]))
+    check(G, '링크 형식 = 올리브영 goodsNo · 카카오 선물 product · 탬버린즈 공식 상품', all(('oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A' in i['url'] and i['src'] == '올리브영') or ('gift.kakao.com/product/' in i['url'] and i['src'] == '카카오 선물하기') or ('tamburins.com/kr/item/S' in i['url'] and i['src'] == '탬버린즈 공식') for i in items), str([i['url'] for i in items if not (('oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A' in i['url']) or ('gift.kakao.com/product/' in i['url']) or ('tamburins.com/kr/item/S' in i['url']))]))
+    check(G, '전 상품 kind·vol·vshort·motif 표기', all(i.get('kind') and i.get('vol') and i.get('vshort') and i.get('motif') for i in items))
+    check(G, '용량 단위(unit/uk) 26/28 · 미표기 2개(nonfic·koringko)', all((i.get('unit') and i.get('uk')) or i['id'] in ('nonfic', 'koringko') for i in items) and sum(1 for i in items if i.get('unit')) == 26)
+    check(G, '단가(ml/g/매당) = 가격 ÷ 용량 > 0', all((i['price'] / i['unit']) > 0 for i in items if i.get('unit')))
+    ids_host = {}
+    for i in items:
+        ids_host.setdefault(i['url'].split('/')[2], 0)
+        ids_host[i['url'].split('/')[2]] += 1
+    check(G, '직링크 판매처 분포 = 올리브영 19 · 카카오 선물 8 · 탬버린즈 공식 1', ids_host == {'www.oliveyoung.co.kr': 19, 'gift.kakao.com': 8, 'www.tamburins.com': 1}, str(ids_host))
     for b, ids4 in tiers.items():
         check(G, f'{int(b)//10000}만원 티어 메인 4개', len(ids4) == 4 and all(x in ids for x in ids4), str(ids4))
         check(G, f'{int(b)//10000}만원 티어 전 상품 예산 이내', all(next(i for i in items if i['id'] == x)['price'] <= int(b) for x in ids4))
@@ -267,6 +278,12 @@ with sync_playwright() as pw:
     click_action(pg, 'start')
     wait_text(pg, '4강 · 1경기')
     check(G, '4강 1경기 카드 2장(DIOL vs YSL)', pg.locator('.pick-card').count() == 2 and '어딕트 립 글로우' in pg.locator('.pick-card').nth(0).inner_text() and '캔디글로우' in pg.locator('.pick-card').nth(1).inner_text())
+    pd = pg.locator('.pick-card .pick-detail').first
+    check(G, '4강 카드 직링크 CTA(공식몰·상세 보기 ↗·새 창)', pd.inner_text().strip() == '공식몰·상세 보기 ↗' and pd.get_attribute('target') == '_blank' and 'gift.kakao.com/product/2259144' in pd.get_attribute('href'), pd.get_attribute('href'))
+    pcmp = pg.locator('.pick-card .cmp').first.inner_text()
+    check(G, '4강 카드 비교 요약(용량·단가)', '3.2g' in pcmp and '15,625원/g' in pcmp, pcmp)
+    pchip = pg.locator('.pick-card .art-kind').first.inner_text() + ' / ' + pg.locator('.pick-card .art-vol').first.inner_text()
+    check(G, '4강 카드 아트 배지(유형·용량)', '립 글로우' in pchip and '3.2g' in pchip, pchip)
     check(G, '단계 표시 02 / 04', txt(pg, '#stepInd') == '02 / 04')
     no_overflow(pg, G, '4강 1경기')
     pg.screenshot(path=os.path.join(DL, 'beauty-budget-1-pick.png'))
@@ -283,8 +300,10 @@ with sync_playwright() as pw:
     pg.locator('.opt-btn[data-key="cool"]').click(); pg.wait_for_timeout(250)
     recs = pg.locator('.rec-card')
     check(G, '쿨톤·핑크 추천 3개 표시', recs.count() == 3, str(recs.count()))
-    links_ok = pg.evaluate("""() => [...document.querySelectorAll('.rec-card .btn-link')].every(a => a.href.startsWith('https://') && a.target === '_blank' && a.textContent.includes('구경하기'))""")
-    check(G, '추천 전부 구경하기 ↗ https 링크', links_ok)
+    links_ok = pg.evaluate("""() => [...document.querySelectorAll('.rec-card .btn-link')].every(a => a.href.startsWith('https://') && a.target === '_blank' && a.textContent.includes('공식몰·상세 보기') && (a.href.includes('goodsNo=A') || a.href.includes('gift.kakao.com/product/') || a.href.includes('tamburins.com/kr/item/S')))""")
+    check(G, '추천 전부 공식몰·상세 보기 ↗ 직링크(https·새 창·상품 상세)', links_ok)
+    cmp_ok = pg.evaluate("""() => [...document.querySelectorAll('.rec-card')].every(c => { const t = c.querySelector('.cmp') && c.querySelector('.cmp').innerText; return t && t.includes('원/') && (t.includes('원/g') || t.includes('원/ml')); })""")
+    check(G, '추천 카드 전부 비교 요약(정가·용량·단가) 표시', cmp_ok)
     check(G, '100% 케이스 보너스 배너 표시', pg.locator('.bonus').count() == 1 and '이미 100% 꽉 찼어요!' in txt(pg, '.bonus'))
     no_overflow(pg, G, '필터 · 추천 표시')
     pg.screenshot(path=os.path.join(SHOTS, 'light-2-addon-full.png'), full_page=True)
@@ -348,7 +367,7 @@ with sync_playwright() as pw:
     check(G, '뒤로가기 → 필터 유지(웜톤 선택·담김 유지)', txt(pg, '.h2') == '어떤 무드·톤이 잘 어울려요?' and pg.locator('.opt-btn.is-on').count() == 1 and pg.locator('.rec-card.is-added').count() == 1)
     # 구경하기 링크 속성
     href0 = pg.locator('.rec-card .btn-link').first.get_attribute('href')
-    check(G, '구경하기 링크 href 확인', href0.startswith('https://') and 'oliveyoung' in href0, href0)
+    check(G, '추천 카드 직링크 href = 올리브영 goodsNo 상세', href0.startswith('https://') and 'oliveyoung' in href0 and 'getGoodsDetail.do?goodsNo=A' in href0, href0)
     # 뒤로가기 (필터 → 결승)
     pg.locator('#backBtn').click(); pg.wait_for_timeout(250)
     check(G, '뒤로가기 → 결승 화면', '결승' in txt(pg, '.h2'))

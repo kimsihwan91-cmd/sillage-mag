@@ -218,6 +218,28 @@ body.dock-on .foot-legal{padding-bottom:96px}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-14px);background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:10px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* v2 (2026-12-26): 상품 유형·용량 배지 + 비교 요약(정가·용량·단가) + 직링크 CTA */
+.art-kind{position:absolute;top:7px;left:7px;font-size:9px;font-weight:700;letter-spacing:.02em;line-height:1;padding:3px 5px;border-radius:2px;background:rgba(255,255,255,.86);color:#2A2224;pointer-events:none;white-space:nowrap;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis}
+.art-vol{position:absolute;bottom:7px;left:7px;font-size:9.5px;font-weight:700;line-height:1;padding:3px 5px;border-radius:2px;background:#111;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+.rec-art .art-kind,.sum-art .art-kind{font-size:7.5px;top:4px;left:4px;padding:2px 3px;max-width:calc(100% - 8px)}
+.rec-art .art-vol,.sum-art .art-vol{font-size:8px;bottom:4px;left:4px;padding:2px 3px}
+.mini-art .art-kind,.mini-art .art-vol{display:none}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;margin:7px 0 0;font-size:10px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:keep-all}
+.cmp-was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+.cmp-per{font-weight:700;color:var(--ink)}
+.cmp-sep{color:var(--faint)}
+.pick-body .pick-top{min-width:0}
+.pick-body .cmp{font-size:9.5px;gap:0 4px;margin-top:6px}
+.pick-foot-wrap{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:9px;min-width:0}
+.pick-foot-wrap .p-foot{margin-top:0;padding-top:0}
+.pick-detail{display:block;text-align:center;font-size:10px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:2px;padding:7px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-detail:active{background:var(--bg-2)}
+.note-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.02em;color:var(--rose-deep);margin-right:5px}
+.rec-actions .btn-link{flex:1 1 auto;padding:0 6px;font-size:11px;min-width:0}
+.rec-actions .btn-add{flex:0 0 auto;padding:0 12px;font-size:11.5px}
+.sum-note{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 8px;word-break:keep-all}
+.sum-body .cmp{margin:0 0 6px}
+
 :focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
@@ -237,7 +259,8 @@ body.dock-on .foot-legal{padding-bottom:96px}
   <main id="screen"></main>
   <footer class="foot-legal" id="disclosure">
     <p><b>나투(NATU)</b> · 나에게 투자한다 — 예산 안에서 오늘의 뷰티를 딱 맞게 고르는 SILLAGE 예산 앱.</p>
-    <p><b>기준가 안내</b> · 가격은 2026.12.24 카카오 선물하기 · 올리브영 공개 표시가 기준이며 쿠폰·카드 할인·재고에 따라 달라질 수 있어요. 각 상품의 <b>구경하기 ↗</b> 링크에서 실가격을 확인하세요.</p>
+    <p><b>기준가 안내</b> · 가격은 2026.12.24 카카오 선물하기 · 올리브영 공개 표시가 기준이며 쿠폰·카드 할인·재고에 따라 달라질 수 있어요. 각 상품의 <b>공식몰·상세 보기 ↗</b> 버튼은 2026.12.26 확인한 실제 상품 상세·공식몰 직링크예요.</p>
+    <p><b>이미지 안내</b> · 상품 사진은 판매처 저작권 보호 대상이라 싣지 않고, 제품 유형·용량·컬러감을 담은 일러스트 카드로 표시해요. 실물 사진은 직링크에서 확인하세요.</p>
     <p><b>대가성 안내(제휴 슬롯)</b> · 이 페이지의 상품 링크는 제휴 마케팅(쿠팡 파트너스 · 올리브영 쇼핑 큐레이터 등) 링크로 교체될 수 있으며, 구매 시 일정 수수료를 받을 수 있습니다. 표시된 인기·순위는 판매처 공개 랭킹 · 어워즈 기준입니다.</p>
   </footer>
 </div>
@@ -320,51 +343,49 @@ var TYPE_LINES = {
 };
 
 var OY = 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=';
-var OYS = 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=';
 var KG = 'https://gift.kakao.com/product/';
-function oys(q){ return OYS + encodeURIComponent(q); }
 
-/* ---------- 상품 데이터 (2026-12-24 카카오 선물하기 · 올리브영 표시가 확인) ---------- */
+/* ---------- 상품 데이터 (가격 2026-12-24 카카오 선물하기 · 올리브영 표시가 기준 · 직링크 2026-12-26 상품 상세 확인) ---------- */
 var ITEMS = [
   /* ---- 메인 픽 : 3만 원 티어 ---- */
-  {id:'loc', brand:'록시땅', name:'홀리데이 미니 핸드 크림 6종 키트', price:29920, was:34000, type:'scent', tags:['floral','vanilla'], tier:30000, src:'카카오 선물하기', url:KG+'14155148', note:'시어·아몬드·체리블라썸 미니 6종 키트'},
-  {id:'lrp', brand:'라로슈포제', name:'시카플라스트 밤 B5+ 100ml 어워즈 기획', price:29300, type:'skin', tags:['dry','calm'], tier:30000, src:'올리브영', url:oys('라로슈포제 시카플라스트 밤 B5+ 100ml 어워즈 기획'), note:'시카·판테놀 보습 진정 밤 (+토너·세럼 증정)'},
-  {id:'fresh', brand:'프레시안', name:'에그라이크 크림 블러쉬 어워즈 한정기획', price:19700, type:'makeup', pal:'warm', tags:['cool','warm'], tier:30000, src:'올리브영', url:oys('프레시안 에그라이크 크림 블러쉬'), note:'수채화처럼 맑게 번지는 크림 치크'},
-  {id:'one', brand:'원씽', name:'병풀 수분 세럼 80ml', price:14900, was:17900, type:'skin', tags:['calm','dry'], tier:30000, src:'올리브영', url:OY+'A000000162783', note:'병풀 진정 + 가벼운 수분 젤 세럼'},
+  {id:'loc', brand:'록시땅', name:'홀리데이 미니 핸드 크림 6종 키트', price:29920, was:34000, type:'scent', tags:['floral','vanilla'], tier:30000, src:'카카오 선물하기', url:KG+'14155148', kind:'핸드크림 키트', motif:'box', vol:'10ml×6 (60ml)', vshort:'60ml', unit:60, uk:'ml', note:'시어·아몬드·체리블라썸 미니 6종 키트'},
+  {id:'lrp', brand:'라로슈포제', name:'시카플라스트 밤 B5+ 100ml 어워즈 기획', price:29300, was:41000, type:'skin', tags:['dry','calm'], tier:30000, src:'올리브영', url:OY+'A000001004805', kind:'보습 밤', motif:'jar', vol:'100ml', vshort:'100ml', unit:100, uk:'ml', note:'시카·판테놀 보습 진정 밤 (+토너·세럼 증정)'},
+  {id:'fresh', brand:'프레시안', name:'에그라이크 크림 블러쉬 어워즈 한정기획', price:19700, was:23000, type:'makeup', pal:'warm', tags:['cool','warm'], tier:30000, src:'올리브영', url:OY+'A000001005101', kind:'크림 블러쉬', motif:'compact', vol:'6.5g (일부 5g)', vshort:'6.5g', unit:6.5, uk:'g', note:'수채화처럼 맑게 번지는 크림 치크'},
+  {id:'one', brand:'원씽', name:'병풀 수분 세럼 80ml', price:14900, was:17900, type:'skin', tags:['calm','dry'], tier:30000, src:'올리브영', url:OY+'A000000162783', kind:'진정 세럼', motif:'dropper', vol:'80ml', vshort:'80ml', unit:80, uk:'ml', note:'병풀 진정 + 가벼운 수분 젤 세럼'},
 
   /* ---- 메인 픽 : 5만 원 티어 ---- */
-  {id:'dior', brand:'디올', name:'어딕트 립 글로우 3.2g (각인)', price:50000, type:'makeup', pal:'cool', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'2259144', note:'23컬러 핑크 립밤 · 무료 각인 · 선물포장'},
-  {id:'ysl', brand:'입생로랑', name:'캔디글로우 립밤', price:49000, type:'makeup', pal:'warm', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'9623909', note:'촉촉한 광택 데일리 립밤 · 각인+포장'},
-  {id:'hera', brand:'헤라', name:'NEW 누드 립밤', price:36000, was:40000, type:'makeup', pal:'warm', tags:['cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'13873329', note:'수분 플럼핑 누드 8컬러 (+미러·미니 증정)'},
-  {id:'jm', brand:'조말론 런던', name:'핸드 크림 30ml (선물포장)', price:30600, was:34000, type:'scent', pal:'citrus', tags:['floral','citrus','woody'], tier:50000, src:'카카오 선물하기', url:KG+'9245998', note:'피오니·라임바질·잉글리쉬오크 등 6종 선택'},
+  {id:'dior', brand:'디올', name:'어딕트 립 글로우 3.2g (각인)', price:50000, type:'makeup', pal:'cool', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'2259144', kind:'립 글로우', motif:'lip', vol:'3.2g', vshort:'3.2g', unit:3.2, uk:'g', note:'23컬러 핑크 립밤 · 무료 각인 · 선물포장'},
+  {id:'ysl', brand:'입생로랑', name:'캔디글로우 립밤', price:49000, type:'makeup', pal:'warm', tags:['sheer','cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'9623909', kind:'립밤', motif:'lip', vol:'3.1g', vshort:'3.1g', unit:3.1, uk:'g', note:'촉촉한 광택 데일리 립밤 · 각인+포장'},
+  {id:'hera', brand:'헤라', name:'NEW 누드 립밤', price:36000, was:40000, type:'makeup', pal:'warm', tags:['cool','warm'], tier:50000, src:'카카오 선물하기', url:KG+'13873329', kind:'립밤', motif:'lip', vol:'3.5g', vshort:'3.5g', unit:3.5, uk:'g', note:'수분 플럼핑 누드 8컬러 (+미러·미니 증정)'},
+  {id:'jm', brand:'조말론 런던', name:'핸드 크림 30ml (선물포장)', price:30600, was:34000, type:'scent', pal:'citrus', tags:['floral','citrus','woody'], tier:50000, src:'카카오 선물하기', url:KG+'9245998', kind:'핸드크림', motif:'tube', vol:'30ml', vshort:'30ml', unit:30, uk:'ml', note:'피오니·라임바질·잉글리쉬오크 등 6종 선택'},
 
   /* ---- 메인 픽 : 7만 원 티어 ---- */
-  {id:'prada', brand:'프라다 뷰티', name:'립 밤 3.8g (각인/선물포장)', price:60000, type:'makeup', pal:'cool', tags:['sheer','cool'], tier:70000, src:'카카오 선물하기', url:KG+'10163868', note:'컬러 틴티드 명품 립밤 4컬러 · 각인 가능'},
-  {id:'tambu', brand:'탬버린즈', name:'에그 퍼퓸 14ml', price:48000, type:'scent', tags:['woody','floral','citrus','vanilla'], tier:70000, src:'탬버린즈 공식', url:'https://www.tamburins.com/kr/item/12001167/', note:'블루히노키·카모·레이트어텀 4종'},
-  {id:'nonfic', brand:'논픽션', name:'바디로션 & 핸드크림 미니 세트 (3종 택1)', price:34000, type:'scent', tags:['woody','vanilla'], tier:70000, src:'카카오 선물하기', url:KG+'7105045', note:'상탈·젠틀나잇 미니 세트 (+미니향수 증정)'},
-  {id:'obge', brand:'오브제', name:'퍼퓸 4종 50ml', price:36900, was:55000, type:'scent', tags:['woody','citrus','vanilla'], tier:70000, src:'올리브영', url:OY+'A000000263781', note:'누아르앰버·재즈머스크·베르가못레인 (12/24 하루특가)'},
+  {id:'prada', brand:'프라다 뷰티', name:'립 밤 3.8g (각인/선물포장)', price:60000, type:'makeup', pal:'cool', tags:['sheer','cool'], tier:70000, src:'카카오 선물하기', url:KG+'10163868', kind:'립밤', motif:'lip', vol:'3.8g', vshort:'3.8g', unit:3.8, uk:'g', note:'컬러 틴티드 명품 립밤 4컬러 · 각인 가능'},
+  {id:'tambu', brand:'탬버린즈', name:'에그 퍼퓸 14ml', price:48000, type:'scent', tags:['woody','floral','citrus','vanilla'], tier:70000, src:'탬버린즈 공식', url:'https://www.tamburins.com/kr/item/S12001167/', kind:'퍼퓸', motif:'egg', vol:'14ml', vshort:'14ml', unit:14, uk:'ml', note:'블루히노키·카모·레이트어텀 4종'},
+  {id:'nonfic', brand:'논픽션', name:'바디로션 & 핸드크림 미니 세트 (3종 택1)', price:34000, type:'scent', tags:['woody','vanilla'], tier:70000, src:'카카오 선물하기', url:KG+'7105045', kind:'바디·핸드 세트', motif:'box', vol:'미니 세트 (용량 미표기)', vshort:'세트', unit:null, uk:null, note:'상탈·젠틀나잇 미니 세트 (+미니향수 증정)'},
+  {id:'obge', brand:'오브제', name:'퍼퓸 4종 50ml', price:36900, was:55000, type:'scent', tags:['woody','citrus','vanilla'], tier:70000, src:'올리브영', url:OY+'A000000263781', kind:'퍼퓸', motif:'perfume', vol:'50ml', vshort:'50ml', unit:50, uk:'ml', note:'누아르앰버·재즈머스크·베르가못레인 (12/24 하루특가)'},
 
   /* ---- 취향 추천 : 향 ---- */
-  {id:'nfhand', brand:'논픽션', name:'핸드크림 50ml (홀리데이 6종 택1)', price:26000, type:'scent', tags:['woody','floral','vanilla'], src:'카카오 선물하기', url:'https://gift.kakao.com/page/37283', note:'상탈크림·젠틀나잇·로즈페일 6종'},
-  {id:'p912', brand:'912', name:'니치향수 오드퍼퓸 40ml (8종 택1)', price:15580, was:20000, type:'scent', tags:['woody','floral'], src:'올리브영', url:OY+'A000000267687', note:'화이트블랑·블랙베리 등 8종 · 리뷰 4.9'},
-  {id:'etlier', brand:'에틀리에', name:'오 드 퍼퓸 바닐라앤라벤더 30ml', price:16900, was:21000, type:'scent', tags:['vanilla','floral'], src:'올리브영', url:OY+'A000000248076', note:'바닐라·라벤더 포근한 달콤함 · 엔믹스배이 픽'},
+  {id:'nfhand', brand:'논픽션', name:'핸드크림 50ml (홀리데이 6종 택1)', price:26000, type:'scent', tags:['woody','floral','vanilla'], src:'카카오 선물하기', url:KG+'2089506', kind:'핸드크림', motif:'tube', vol:'50ml', vshort:'50ml', unit:50, uk:'ml', note:'상탈크림·젠틀나잇·로즈페일 6종'},
+  {id:'p912', brand:'912', name:'니치향수 오드퍼퓸 40ml (8종 택1)', price:15580, was:20000, type:'scent', tags:['woody','floral'], src:'올리브영', url:OY+'A000000267687', kind:'오드퍼퓸', motif:'perfume', vol:'40ml', vshort:'40ml', unit:40, uk:'ml', note:'화이트블랑·블랙베리 등 8종 · 리뷰 4.9'},
+  {id:'etlier', brand:'에틀리에', name:'오 드 퍼퓸 바닐라앤라벤더 30ml', price:16900, was:21000, type:'scent', tags:['vanilla','floral'], src:'올리브영', url:OY+'A000000248076', kind:'오드퍼퓸', motif:'perfume', vol:'30ml', vshort:'30ml', unit:30, uk:'ml', note:'바닐라·라벤더 포근한 달콤함 · 엔믹스배이 픽'},
 
   /* ---- 취향 추천 : 스킨케어 ---- */
-  {id:'prime', brand:'프리메이', name:'진정한 수분 세럼 50ml (+크림 30ml)', price:9800, was:14000, type:'skin', tags:['dry','calm'], src:'올리브영', url:OY+'A000000251844', note:'수분 진정 세럼 + 수분 크림 30ml'},
-  {id:'mediheal', brand:'메디힐', name:'에센셜 마스크팩 10+1매 (7종 골라담기)', price:9950, was:20000, type:'skin', tags:['glow','dry'], src:'올리브영', url:oys('메디힐 에센셜 마스크팩 10+1매'), note:'15년 연속 1위 · 7종 골라담기'},
-  {id:'toriden_m', brand:'토리든', name:'다이브인 마스크 10매 어워즈 기획', price:14600, type:'skin', tags:['dry'], src:'올리브영', url:oys('토리든 다이브인 마스크 10매 어워즈'), note:'저분자 히알루론 수분 마스크 10매'},
-  {id:'esnature', brand:'에스네이처', name:'아쿠아 스쿠알란 수분크림 60ml 더블기획', price:21500, was:43000, type:'skin', tags:['dry','calm'], src:'올리브영', url:oys('에스네이처 아쿠아 스쿠알란 수분크림'), note:'4년 연속 수상 · 수분천재 크림'},
-  {id:'abib', brand:'아비브', name:'어성초 테카 캡슐 세럼 50ml 더블기획', price:26820, was:48000, type:'skin', tags:['calm'], src:'올리브영', url:oys('아비브 어성초 테카 캡슐 세럼 카밍 드롭'), note:'어성초 진정 카밍 드롭 더블기획'},
-  {id:'anua', brand:'아누아', name:'TXA 나이아신 흔적 세럼 30ml 더블기획', price:26900, was:64000, type:'skin', tags:['glow'], src:'올리브영', url:oys('아누아 TXA 나이아신 흔적 세럼'), note:'흔적·잡티 토닝 세럼 + 크림 30ml'},
-  {id:'toriden_s', brand:'토리든', name:'다이브인 저분자 히알루론산 세럼 50ml 한정기획', price:34500, was:50000, type:'skin', tags:['dry'], src:'올리브영', url:oys('토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈'), note:'리필·크림 4종까지 붙은 어워즈 기획'},
-  {id:'gudal', brand:'구달', name:'청귤 비타C 잡티케어 세럼 알파 50ml 기획', price:36900, was:63000, type:'skin', tags:['glow'], src:'올리브영', url:oys('구달 청귤 비타C 잡티케어 세럼 알파'), note:'2026 어워즈 1등 잡티 세럼 (+니들패치)'},
+  {id:'prime', brand:'프리메이', name:'진정한 수분 세럼 50ml (+크림 30ml)', price:9800, was:14000, type:'skin', tags:['dry','calm'], src:'올리브영', url:OY+'A000000251844', kind:'수분 세럼', motif:'dropper', vol:'50ml (+크림 30ml)', vshort:'50ml', unit:50, uk:'ml', note:'수분 진정 세럼 + 수분 크림 30ml'},
+  {id:'mediheal', brand:'메디힐', name:'에센셜 마스크팩 10+1매 (7종 골라담기)', price:9950, was:20000, type:'skin', tags:['glow','dry'], src:'올리브영', url:OY+'A000000223414', kind:'마스크팩', motif:'sheet', vol:'24ml×11매 (10+1)', vshort:'11매', unit:11, uk:'매', note:'15년 연속 1위 · 7종 골라담기'},
+  {id:'toriden_m', brand:'토리든', name:'다이브인 마스크 10매 어워즈 기획', price:14600, was:30000, type:'skin', tags:['dry'], src:'올리브영', url:OY+'A000001005441', kind:'마스크팩', motif:'sheet', vol:'24ml×12매 (10+1+1)', vshort:'12매', unit:12, uk:'매', note:'저분자 히알루론 수분 마스크 10매'},
+  {id:'esnature', brand:'에스네이처', name:'아쿠아 스쿠알란 수분크림 60ml 더블기획', price:21500, was:43000, type:'skin', tags:['dry','calm'], src:'올리브영', url:OY+'A000001003698', kind:'수분 크림', motif:'jar', vol:'130ml (60ml×2+20ml)', vshort:'130ml', unit:130, uk:'ml', note:'4년 연속 수상 · 수분천재 크림'},
+  {id:'abib', brand:'아비브', name:'어성초 테카 캡슐 세럼 50ml 더블기획', price:26820, was:48000, type:'skin', tags:['calm'], src:'올리브영', url:OY+'A000001002035', kind:'진정 세럼', motif:'dropper', vol:'100ml (50ml×2)', vshort:'100ml', unit:100, uk:'ml', note:'어성초 진정 카밍 드롭 더블기획'},
+  {id:'anua', brand:'아누아', name:'TXA 나이아신 흔적 세럼 30ml 더블기획', price:26900, was:64000, type:'skin', tags:['glow'], src:'올리브영', url:OY+'A000000226201', kind:'톤 세럼', motif:'dropper', vol:'60ml (30ml×2)', vshort:'60ml', unit:60, uk:'ml', note:'흔적·잡티 토닝 세럼 + 크림 30ml'},
+  {id:'toriden_s', brand:'토리든', name:'다이브인 저분자 히알루론산 세럼 50ml 한정기획', price:34500, was:50000, type:'skin', tags:['dry'], src:'올리브영', url:OY+'A000001005333', kind:'수분 세럼', motif:'dropper', vol:'150ml (50ml+리필 50ml×2)', vshort:'150ml', unit:150, uk:'ml', note:'리필·크림 4종까지 붙은 어워즈 기획'},
+  {id:'gudal', brand:'구달', name:'청귤 비타C 잡티케어 세럼 알파 50ml 기획', price:36900, was:63000, type:'skin', tags:['glow'], src:'올리브영', url:OY+'A000001005459', kind:'비타 세럼', motif:'dropper', vol:'150ml (50ml×3)', vshort:'150ml', unit:150, uk:'ml', note:'2026 어워즈 1등 잡티 세럼 (+니들패치)'},
 
   /* ---- 취향 추천 : 립·메이크업 ---- */
-  {id:'amuse', brand:'어뮤즈', name:'듀 세럼 리퀴드 블러쉬 (9종 택1)', price:15300, was:18000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000263020', note:'세럼광 리퀴드 치크 · 9컬러'},
-  {id:'romand', brand:'롬앤', name:'글래스팅 멜팅 밤', price:9900, was:13000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000175795', note:'12월 올영픽 · 글래스 광택 멜팅 립밤'},
-  {id:'hera_gloss', brand:'헤라', name:'센슈얼 누드 글로스 17 Colors', price:32300, type:'makeup', tags:['warm','sheer'], src:'올리브영', url:oys('헤라 센슈얼 누드 글로스'), note:'누드 17컬러 글로스 기획/단품'},
-  {id:'koringko', brand:'코링코', name:'톡톡하라 노글루 속눈썹 20종 택1', price:14900, type:'makeup', tags:['sheer'], src:'올리브영', url:oys('코링코 톡톡하라 노글루 속눈썹'), note:'2026 어워즈 1등 속눈썹 · 노글루'},
-  {id:'bringgreen', brand:'브링그린', name:'대나무 히알루 립 에센스 2입 기획 (보습+컬러)', price:6400, was:9800, type:'makeup', tags:['sheer'], src:'올리브영', url:OY+'A000000204983', note:'촉촉 립에센스 2입 · 보습+컬러'}
+  {id:'amuse', brand:'어뮤즈', name:'듀 세럼 리퀴드 블러쉬 (9종 택1)', price:15300, was:18000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000263020', kind:'리퀴드 치크', motif:'compact', vol:'7ml', vshort:'7ml', unit:7, uk:'ml', note:'세럼광 리퀴드 치크 · 9컬러'},
+  {id:'romand', brand:'롬앤', name:'글래스팅 멜팅 밤', price:9900, was:13000, type:'makeup', tags:['cool','warm','sheer'], src:'올리브영', url:OY+'A000000175795', kind:'멜팅 립밤', motif:'lip', vol:'3.5g', vshort:'3.5g', unit:3.5, uk:'g', note:'12월 올영픽 · 글래스 광택 멜팅 립밤'},
+  {id:'hera_gloss', brand:'헤라', name:'센슈얼 누드 글로스 17 Colors', price:32300, was:40000, type:'makeup', tags:['warm','sheer'], src:'올리브영', url:OY+'A000000177984', kind:'립글로스', motif:'lip', vol:'5g', vshort:'5g', unit:5, uk:'g', note:'누드 17컬러 글로스 기획/단품'},
+  {id:'koringko', brand:'코링코', name:'톡톡하라 노글루 속눈썹 20종 택1', price:14900, type:'makeup', tags:['sheer'], src:'올리브영', url:OY+'A000000213569', kind:'속눈썹', motif:'lash', vol:'1팩 (20종 택1)', vshort:'1팩', unit:null, uk:null, note:'2026 어워즈 1등 속눈썹 · 노글루'},
+  {id:'bringgreen', brand:'브링그린', name:'대나무 히알루 립 에센스 2입 기획 (보습+컬러)', price:6400, was:9800, type:'makeup', tags:['sheer'], src:'올리브영', url:OY+'A000000247982', kind:'립 에센스', motif:'tube', vol:'11g×2 (22g)', vshort:'22g', unit:22, uk:'g', note:'촉촉 립에센스 2입 · 보습+컬러'}
 ];
 
 var ITEM_MAP = {};
@@ -410,38 +431,91 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
 /* ---------- 아트 SVG ---------- */
 function paletteFor(item){ return PALETTES[item.pal || item.tags[0]] || PALETTES.sheer; }
 function artSVG(item){
-  var p = paletteFor(item), ink = p[2];
-  var motif = '';
-  if(item.type === 'scent'){
-    motif = '<circle cx="86" cy="24" r="16" fill="#fff" opacity=".28"/>' +
-      '<rect x="44" y="38" width="38" height="46" rx="11" fill="#fff" opacity=".62"/>' +
-      '<rect x="54" y="20" width="18" height="15" rx="4" fill="' + ink + '" opacity=".72"/>' +
-      '<rect x="50" y="52" width="26" height="18" rx="4" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".55"/>' +
-      '<rect x="56" y="57" width="14" height="1.6" rx=".8" fill="' + ink + '" opacity=".5"/>' +
-      '<rect x="59" y="61.5" width="8" height="1.6" rx=".8" fill="' + ink + '" opacity=".4"/>' +
-      '<path d="M90 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="' + ink + '" opacity=".45"/>';
-  } else if(item.type === 'makeup'){
-    motif = '<circle cx="86" cy="26" r="14" fill="#fff" opacity=".3"/>' +
-      '<rect x="50" y="42" width="24" height="42" rx="6" fill="#fff" opacity=".62"/>' +
-      '<path d="M55 42 L55 25 Q55 20 61 18 L69 15 L69 42 Z" fill="' + ink + '" opacity=".68"/>' +
-      '<rect x="54" y="58" width="16" height="2.4" rx="1.2" fill="' + ink + '" opacity=".4"/>' +
-      '<rect x="54" y="65" width="16" height="2.4" rx="1.2" fill="' + ink + '" opacity=".25"/>' +
-      '<path d="M88 56 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".45"/>';
+  var p = paletteFor(item), ink = p[2], soft = 'rgba(255,255,255,.62)';
+  var m = item.motif || 'dropper';
+  var g = '<circle cx="88" cy="24" r="14" fill="#fff" opacity=".28"/>';
+  if(m === 'perfume'){
+    g += '<rect x="46" y="40" width="34" height="42" rx="9" fill="' + soft + '"/>' +
+      '<rect x="55" y="22" width="16" height="16" rx="4" fill="' + ink + '" opacity=".72"/>' +
+      '<rect x="52" y="54" width="22" height="16" rx="3" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".55"/>' +
+      '<rect x="57" y="59" width="12" height="1.6" rx=".8" fill="' + ink + '" opacity=".5"/>' +
+      '<path d="M98 60 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="' + ink + '" opacity=".45"/>';
+  } else if(m === 'egg'){
+    g += '<ellipse cx="63" cy="60" rx="23" ry="26" fill="' + soft + '"/>' +
+      '<rect x="55" y="20" width="16" height="14" rx="4" fill="' + ink + '" opacity=".72"/>' +
+      '<ellipse cx="63" cy="62" rx="9" ry="10" fill="none" stroke="' + ink + '" stroke-width="1.2" opacity=".5"/>' +
+      '<rect x="56" y="60" width="14" height="1.6" rx=".8" fill="' + ink + '" opacity=".45"/>';
+  } else if(m === 'lip'){
+    g += '<rect x="49" y="50" width="27" height="32" rx="5" fill="' + soft + '"/>' +
+      '<path d="M55 50 L57 31 Q58 26 63 24 L70 22 L70 50 Z" fill="' + ink + '" opacity=".68"/>' +
+      '<rect x="55" y="58" width="16" height="2.2" rx="1.1" fill="' + ink + '" opacity=".4"/>' +
+      '<rect x="55" y="65" width="16" height="2.2" rx="1.1" fill="' + ink + '" opacity=".25"/>' +
+      '<path d="M96 54 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".45"/>';
+  } else if(m === 'tube'){
+    g += '<rect x="50" y="26" width="26" height="14" rx="3" fill="' + ink + '" opacity=".55"/>' +
+      '<rect x="48" y="40" width="30" height="40" rx="8" fill="' + soft + '"/>' +
+      '<rect x="54" y="52" width="18" height="14" rx="3" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".5"/>' +
+      '<rect x="58" y="57" width="10" height="1.5" rx=".75" fill="' + ink + '" opacity=".45"/>' +
+      '<path d="M96 58 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".4"/>';
+  } else if(m === 'jar'){
+    g += '<rect x="44" y="32" width="40" height="12" rx="4" fill="' + ink + '" opacity=".55"/>' +
+      '<rect x="42" y="44" width="44" height="36" rx="10" fill="' + soft + '"/>' +
+      '<rect x="52" y="55" width="24" height="1.6" rx=".8" fill="' + ink + '" opacity=".45"/>' +
+      '<rect x="56" y="61" width="16" height="1.6" rx=".8" fill="' + ink + '" opacity=".3"/>';
+  } else if(m === 'sheet'){
+    g += '<rect x="42" y="24" width="44" height="56" rx="8" fill="' + soft + '"/>' +
+      '<path d="M51 46 q6 -5 12 0 M66 46 q5 -4 9 0" fill="none" stroke="' + ink + '" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>' +
+      '<ellipse cx="64" cy="56" rx="5" ry="3" fill="none" stroke="' + ink + '" stroke-width="1.2" opacity=".45"/>' +
+      '<rect x="54" y="66" width="22" height="1.6" rx=".8" fill="' + ink + '" opacity=".35"/>' +
+      '<path d="M96 52 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".4"/>';
+  } else if(m === 'compact'){
+    g += '<circle cx="62" cy="58" r="24" fill="' + soft + '"/>' +
+      '<circle cx="62" cy="58" r="15" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".5"/>' +
+      '<circle cx="56" cy="54" r="4" fill="' + ink + '" opacity=".45"/>' +
+      '<circle cx="66" cy="60" r="4" fill="' + ink + '" opacity=".28"/>' +
+      '<circle cx="59" cy="65" r="3" fill="' + ink + '" opacity=".2"/>';
+  } else if(m === 'lash'){
+    g += '<path d="M40 62 q24 -18 48 0" fill="none" stroke="' + ink + '" stroke-width="2" stroke-linecap="round" opacity=".55"/>' +
+      '<path d="M44 60 l-5 -8 M52 55 l-3 -10 M61 52 l0 -11 M70 52 l3 -10 M78 56 l5 -9 M85 61 l6 -7" fill="none" stroke="' + ink + '" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>' +
+      '<ellipse cx="64" cy="50" rx="6" ry="3" fill="' + ink + '" opacity=".3"/>';
+  } else if(m === 'box'){
+    g += '<rect x="46" y="32" width="36" height="44" rx="5" fill="' + soft + '"/>' +
+      '<rect x="52" y="24" width="24" height="10" rx="3" fill="' + ink + '" opacity=".55"/>' +
+      '<rect x="60" y="32" width="8" height="44" fill="' + ink + '" opacity=".32"/>' +
+      '<path d="M96 54 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="' + ink + '" opacity=".4"/>';
   } else {
-    motif = '<circle cx="86" cy="24" r="16" fill="#fff" opacity=".3"/>' +
-      '<rect x="46" y="36" width="32" height="48" rx="10" fill="#fff" opacity=".62"/>' +
-      '<rect x="55" y="19" width="14" height="18" rx="4" fill="' + ink + '" opacity=".72"/>' +
-      '<path d="M62 46 c0 0 8 9 8 15 a8 8 0 1 1 -16 0 c0 -6 8 -15 8 -15z" fill="' + ink + '" opacity=".45"/>' +
-      '<circle cx="88" cy="60" r="3" fill="' + ink + '" opacity=".35"/>';
+    g += '<rect x="56" y="20" width="16" height="18" rx="4" fill="' + ink + '" opacity=".72"/>' +
+      '<rect x="53" y="36" width="22" height="8" rx="3" fill="' + ink + '" opacity=".5"/>' +
+      '<rect x="48" y="44" width="32" height="40" rx="9" fill="' + soft + '"/>' +
+      '<path d="M64 52 c0 0 7 8 7 13 a7 7 0 1 1 -14 0 c0 -5 7 -13 7 -13z" fill="' + ink + '" opacity=".45"/>' +
+      '<circle cx="96" cy="62" r="3" fill="' + ink + '" opacity=".35"/>';
   }
-  return '<svg class="art-svg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">' + motif + '</svg>';
+  return '<svg class="art-svg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">' + g + '</svg>';
 }
 function artInitial(item){
   var p = paletteFor(item);
   var ch = (item.brand || '·').trim().charAt(0);
   return '<span class="art-initial" style="color:' + p[2] + '" aria-hidden="true">' + esc(ch) + '</span>';
 }
-function artInner(item){ return artSVG(item) + artInitial(item); }
+function artInner(item){
+  return artSVG(item) + artInitial(item) +
+    (item.kind ? '<span class="art-kind">' + esc(item.kind) + '</span>' : '') +
+    (item.vshort ? '<span class="art-vol">' + esc(item.vshort) + '</span>' : '');
+}
+function perUnitText(item){
+  if(!item.unit || !item.uk) return '';
+  var v = item.price / item.unit;
+  var t = v >= 100 ? fmt(v) : v.toFixed(1);
+  return t + '원/' + item.uk;
+}
+function compareLine(item){
+  var per = perUnitText(item);
+  var bits = [];
+  if(item.was) bits.push('<span class="cmp-was">정가 ' + fmt(item.was) + '원</span>');
+  bits.push('<span class="cmp-vol">' + esc(item.vol) + '</span>');
+  if(per) bits.push('<span class="cmp-per">' + esc(per) + '</span>');
+  return '<p class="cmp">' + bits.join('<span class="cmp-sep" aria-hidden="true">·</span>') + '</p>';
+}
 function artBg(item){
   var p = paletteFor(item);
   return 'background:linear-gradient(135deg,' + p[0] + ' 0%,' + p[1] + ' 100%)';
@@ -544,15 +618,21 @@ function bracketHTML(){
   '</section>';
 }
 function pickCardHTML(item){
-  return '<button class="pick-card" type="button" data-action="pick" data-id="' + item.id + '">' +
+  return '<div class="pick-card" role="button" tabindex="0" data-action="pick" data-id="' + item.id + '">' +
     '<div class="art" style="' + artBg(item) + '">' + artInner(item) + '</div>' +
     '<div class="pick-body">' +
-      '<p class="brand-line"><span class="brand-name">' + esc(item.brand) + '</span><span class="src">' + esc(item.src) + '</span></p>' +
-      '<h3 class="p-name">' + esc(item.name) + '</h3>' +
-      '<p class="p-note">' + esc(item.note) + '</p>' +
-      '<div class="p-foot"><p class="p-price"><b>' + fmt(item.price) + '</b>원</p><span class="pick-cta">이걸로 →</span></div>' +
+      '<div class="pick-top">' +
+        '<p class="brand-line"><span class="brand-name">' + esc(item.brand) + '</span><span class="src">' + esc(item.src) + '</span></p>' +
+        '<h3 class="p-name">' + esc(item.name) + '</h3>' +
+        '<p class="p-note">' + esc(item.note) + '</p>' +
+        compareLine(item) +
+      '</div>' +
+      '<div class="pick-foot-wrap">' +
+        '<div class="p-foot"><p class="p-price"><b>' + fmt(item.price) + '</b>원</p><span class="pick-cta">이걸로 →</span></div>' +
+        '<a class="pick-detail" href="' + esc(item.url) + '" target="_blank" rel="noopener">공식몰·상세 보기 ↗</a>' +
+      '</div>' +
     '</div>' +
-  '</button>';
+  '</div>';
 }
 
 function filterHTML(){
@@ -611,7 +691,7 @@ function recSectionHTML(f, opt, main){
       '<p class="rec-sub">남은 <b>' + fmt(Math.max(rem, 0)) + '원</b> 기준으로 고른 ' + f.recNoun + ' ' + state.recs.length + '개 · 가까운 순</p>' +
     '</div>' +
     '<div class="rec-list">' + state.recs.map(recCardHTML).join('') + '</div>' +
-    '<p class="micro">탭하면 판매처로 이동해요 · 가격은 2026.12.24 기준가</p>' +
+    '<p class="micro">‘공식몰·상세 보기 ↗’는 판매처 상품 페이지로 바로 이동해요 · 가격은 2026.12.24 기준가 · 직링크 2026.12.26 확인</p>' +
   '</section>';
 }
 function recCardHTML(item){
@@ -621,9 +701,10 @@ function recCardHTML(item){
       '<p class="brand-line"><span class="brand-name">' + esc(item.brand) + '</span><span class="src">' + esc(item.src) + '</span></p>' +
       '<h4 class="rec-name">' + esc(item.name) + '</h4>' +
       '<div class="rec-meta"><span class="rec-price">' + fmt(item.price) + '원</span><span class="fit is-ok"></span></div>' +
-      '<p class="rec-note">' + esc(item.note) + '</p>' +
+      compareLine(item) +
+      '<p class="rec-note"><span class="note-tag">추천 이유</span>' + esc(item.note) + '</p>' +
       '<div class="rec-actions">' +
-        '<a class="btn-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">구경하기 ↗</a>' +
+        '<a class="btn-link" href="' + esc(item.url) + '" target="_blank" rel="noopener">공식몰·상세 보기 ↗</a>' +
         '<button class="btn-add" type="button" data-action="toggle-add" data-id="' + item.id + '" aria-pressed="false">＋ 담기</button>' +
       '</div>' +
     '</div>' +
@@ -663,7 +744,9 @@ function resultHTML(){
           '<p class="brand-line"><span class="brand-name">' + esc(main.brand) + '</span><span class="src">' + esc(main.src) + '</span></p>' +
           '<h3 class="sum-name">' + esc(main.name) + '</h3>' +
           '<p class="sum-price"><b>' + fmt(main.price) + '</b>원</p>' +
-          '<a class="btn-link" href="' + esc(main.url) + '" target="_blank" rel="noopener">구경하기 ↗</a>' +
+          compareLine(main) +
+          '<p class="sum-note"><span class="note-tag">추천 이유</span>' + esc(main.note) + '</p>' +
+          '<a class="btn-link" href="' + esc(main.url) + '" target="_blank" rel="noopener">공식몰·상세 보기 ↗</a>' +
         '</div>' +
       '</div>' +
       '<p class="sec-title"><span>02</span> 내 취향 맞춤 구경 추천 <em>' + opt.emoji + ' ' + opt.label + '</em></p>' +
@@ -674,7 +757,7 @@ function resultHTML(){
       '<button class="btn btn-primary" id="copyBtn" data-action="copy">스레드에 결과 복사</button>' +
       '<button class="btn btn-ghost" data-action="restart">다시 고르기</button>' +
     '</div>' +
-    '<p class="micro center">가격은 2026.12.24 카카오 선물하기 · 올리브영 표시가 기준이며 실시간 변동될 수 있어요.</p>' +
+    '<p class="micro center">가격은 2026.12.24 카카오 선물하기 · 올리브영 표시가 기준이며 실시간 변동될 수 있어요. · 직링크 2026.12.26 확인</p>' +
   '</section>';
 }
 
@@ -925,6 +1008,7 @@ function copyResult(){
 
 /* ---------- 이벤트 ---------- */
 document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('a')) return;   /* 상세 링크는 카드 선택으로 처리하지 않음 */
   var el = e.target.closest ? e.target.closest('[data-action]') : null;
   if(!el) return;
   var act = el.getAttribute('data-action');
@@ -938,6 +1022,13 @@ document.addEventListener('click', function(e){
   else if(act === 'copy'){ copyResult(); }
   else if(act === 'restart'){ state.step = 'start'; resetFlow(0); render(true); }
   else if(act === 'back'){ goBack(); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var el = e.target;
+  if(!el || !el.classList || !el.classList.contains('pick-card')) return;
+  e.preventDefault();
+  pick(el.getAttribute('data-id'));
 });
 
 /* 테스트 · 디버그용 (화면에는 노출되지 않음) */
